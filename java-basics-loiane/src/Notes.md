@@ -68,3 +68,36 @@ manipulados!
 
 Encapsulamento ==> Capsula.
 
+## Sobrecarga de métodos/construtores (OVERLOAD)
+É um recurso da Programação Orientada a Objetos que permite criar múltiplos
+métodos com o mesmo nome, mas com parâmetros diferentes dentro da mesma classe.
+
+- Os métodos com overload precisam ter o mesmo nome.
+- Os métodos com overload precisam ter Parâmetros diferentes.
+
+## Modificador Static (métodos e atributos)
+O modificador Static indica que um método ou atributo pertence à propria
+classe, e não a instâncias dessa classe.
+
+Isso significa que podemos acessa-los diretamente pela classe. Sem precisar
+criar um objeto (usando o new).
+
+### Atributos static
+Quando uma variável é declarada como _static_, existe apenas uma cópia
+dela na memória, independentemente de quantos objetos forem criados.
+
+- **Compartilhamento:** Se um objeto alterar o valor de uma variável
+static, o valor mudará para todos os outros objetos dessa classe.
+- **Uso comum:** Ideal para contadores de instâncias ou constantes globais.
+(geralmente combinadas com o _final_)
+
+### Métodos static
+Métodos static são frequentemente chamados de _métodos de utilidade_.
+Eles executam a ação independente dos dados de um objeto específico.
+
+- **Acesso sem instância:** Não exigem criação de um objeto para
+serem executados.
+- **Limitações:** Um método static **NÃO PODE** acessar variáveis ou
+chamar métodos não static da mesma classe. Pois ele não possui a referencia
+ao _this_.
+

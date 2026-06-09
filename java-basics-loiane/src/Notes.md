@@ -40,3 +40,31 @@ Caso nós criemos um novo construtor personalizado com as nossas necessidades,
 >   
 > public Carro() {}
 
+## Modificadores de Acesso
+
+| Modificador | Própria Classe | Mesmo Pacote | Subclasse (Mesmo Pacote) | Subclasse (Outro Pacote) | Qualquer Lugar (Outro Pacote) |
+|------------|---------------|--------------|--------------------------|--------------------------|-------------------------------|
+| `public` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `protected` | ✅ | ✅ | ✅ | ✅ | ❌ |
+| *(default)* | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `private` | ✅ | ❌ | ❌ | ❌ | ❌ |
+
+> **default** (também chamado de *package-private*) é o modificador aplicado quando nenhum modificador de acesso é informado.
+
+### Resumo rápido
+
+- `public`: acessível de qualquer lugar.
+- `protected`: acessível dentro do pacote e por subclasses.
+- `default` (*package-private*): acessível apenas dentro do mesmo pacote.
+- `private`: acessível apenas dentro da própria classe.
+
+## Conceito de encapsulamento
+É a prática de esconder os detalhes internos de um componente e expor apenas
+o que é necessário para utiliza-lo. Dessa forma, a maneira como esses detalhes
+(atributos) são manipulados é através de métodos.
+
+Dessa forma, nós desenvolvedores, sempre definimos como esses atributos serão
+manipulados!
+
+Encapsulamento ==> Capsula.
+

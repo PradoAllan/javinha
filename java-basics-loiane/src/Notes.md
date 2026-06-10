@@ -66,7 +66,7 @@ o que é necessário para utiliza-lo. Dessa forma, a maneira como esses detalhes
 Dessa forma, nós desenvolvedores, sempre definimos como esses atributos serão
 manipulados!
 
-Encapsulamento ==> Capsula.
+Encapsulamento ==> Cápsula.
 
 ## Sobrecarga de métodos/construtores (OVERLOAD)
 É um recurso da Programação Orientada a Objetos que permite criar múltiplos
@@ -101,3 +101,16 @@ serem executados.
 chamar métodos não static da mesma classe. Pois ele não possui a referencia
 ao _this_.
 
+## Relacionamento entre classes
+Definem como diferentes classes e seus objetos interagem e colaboram entre si
+para formar um sistema.
+
+## **QUANDO FAZER UMA SUPERCLASSE PARA ABSTRAIR INFORMAÇÕES EM COMUM?**
+Provavelmente existem algumas regras básicas pra que isso seja feito.
+Acredito ser algo importante. Preciso estudar isso melhor!
+
+## Palavra reservada _super_.
+É a palavra usada para referenciar a classe mãe imediata. Ela serve
+essencialmente para reaproveitar código, permitindo que a classe 
+invoque construtores, métodos sobrescritos ou acessa atributos da
+superclasse que foram ocultados.

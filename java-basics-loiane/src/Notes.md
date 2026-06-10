@@ -42,12 +42,12 @@ Caso nós criemos um novo construtor personalizado com as nossas necessidades,
 
 ## Modificadores de Acesso
 
-| Modificador | Própria Classe | Mesmo Pacote | Subclasse (Mesmo Pacote) | Subclasse (Outro Pacote) | Qualquer Lugar (Outro Pacote) |
-|------------|---------------|--------------|--------------------------|--------------------------|-------------------------------|
-| `public` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `protected` | ✅ | ✅ | ✅ | ✅ | ❌ |
-| *(default)* | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `private` | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Modificador | Própria Classe | Mesmo Pacote | Subclasse (Outro Pacote) | Qualquer Lugar (Outro Pacote) |
+|------------|---------------|--------------|--------------------------|-------------------------------|
+| `public` | ✅ | ✅ | ✅ | ✅ |
+| `protected` | ✅ | ✅ | ✅ | ❌ |
+| *(default)* | ✅ | ✅ | ❌ | ❌ |
+| `private` | ✅ | ❌ | ❌ | ❌ |
 
 > **default** (também chamado de *package-private*) é o modificador aplicado quando nenhum modificador de acesso é informado.
 
@@ -114,3 +114,9 @@ Acredito ser algo importante. Preciso estudar isso melhor!
 essencialmente para reaproveitar código, permitindo que a classe 
 invoque construtores, métodos sobrescritos ou acessa atributos da
 superclasse que foram ocultados.
+
+## Modificadores de acesso em Herança
+- _Default:_ É visível para todas as subclasses que estão no mesmo pacote.
+- _Public:_ É visível para todos. Independente de onde estejam.
+- _Private:_ É visível apenas dentro do escopo da própria classe.
+- _Protected:_ É visível para todas as subclasses. Independente de onde estejam.

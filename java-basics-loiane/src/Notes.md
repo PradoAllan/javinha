@@ -120,3 +120,66 @@ superclasse que foram ocultados.
 - _Public:_ É visível para todos. Independente de onde estejam.
 - _Private:_ É visível apenas dentro do escopo da própria classe.
 - _Protected:_ É visível para todas as subclasses. Independente de onde estejam.
+
+## Conceito de _**Polimorfismo**_.
+Dentro da POO, é o conceito responsável por indicar que algo pode ter
+mais de um estado.
+
+```
+POLI => muitos/múltiplos
+MORFO => formas/estados
+
+POLIMORFISTMO => Muitas formas
+```
+
+Geralmente ele é relacionado a comportamentos. Isto é, está relacionado
+aos métodos de uma classe.
+
+Então, um mesmo método pode ter mais de um comportamento.
+
+#### _Override_:
+```
+Override → Polimorfismo dinâmico (Dynamic Dispatch / Late Binding)
+
+O compilador não sabe qual método chamar — só descobre em tempo 
+de execução, dependendo do tipo real do objeto.
+```
+
+#### _Overload_:
+```
+Overload → Polimorfismo estático (Static Dispatch / Early Binding)
+
+O compilador já sabe qual versão do método chamar, pois resolve
+pelo tipo e quantidade de parâmetros em tempo de compilação.
+```
+_Em suma:  
+O compilador sempre usa a assinatura — mas o que ele faz com ela muda:_
+- No overload → a assinatura resolve qual método chamar, ali mesmo em 
+compile time.
+- No override → a assinatura valida se a sobrescrita está correta,
+mas a decisão de qual implementação rodar é delegada para a JVM em
+runtime via _invokevirtual_.
+
+### OBSERVAÇÃO:
+Para termos um _**OVERRIDE**_ o método da subclasse a assinatura do método
+precisa ser a mesma da superclasse!
+Caso seja diferente, por ex: tenha parâmetros diferentes, temos apenas um
+_overload_.
+
+## Java Annotations.
+É uma forma de adicionar _metadados_ no código. Ou seja, informações adicionais
+para o compilador, a JVM ou Frameworks, sem alterar a lógica do código em si.
+
+Sempre aparecem com o _**'@'**_ na frente.
+```
+@Override
+@Deprecated
+@Autowired
+...
+```
+
+Então, as Annotations são como Post-its no código. O código funciona sem eles,
+mas eles carregam instruções extras para quem for processar aquele trecho.
+
+Em Spring elas são muito usadas para configuração e injeção de dependências.
+

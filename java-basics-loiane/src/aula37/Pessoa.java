@@ -15,6 +15,13 @@ public class Pessoa {
         this.cpf = cpf;
     }
 
+    public void exibirPessoa() {
+        System.out.println(this.nome);
+        System.out.println(this.endereco);
+        System.out.println(this.telefone);
+        System.out.println(this.cpf);
+    }
+
     public String getNome() {
         return nome;
     }

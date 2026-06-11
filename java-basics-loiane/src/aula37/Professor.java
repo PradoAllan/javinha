@@ -11,6 +11,12 @@ public class Professor extends Pessoa{
         super(nome, endereco, telefone, cpf);
     }
 
+    @Override
+    public void exibirPessoa() {
+        System.out.println("Professor: ");
+        super.exibirPessoa();
+    }
+
     public String getDepartamento() {
         return departamento;
     }

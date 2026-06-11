@@ -8,6 +8,18 @@ public class Aluno extends Pessoa {
         super();
     }
 
+//    @Override
+//    public void exibirPessoa() {
+//        System.out.println("O nome do aluno é: " + this.getNome());
+//        System.out.println("O endereco do aluno é: " + this.getEndereco());
+//        System.out.println("O telefone do aluno é: " + this.getTelefone());
+//        System.out.println("O cpf do aluno é: " + this.getCpf());
+//    }
+
+    public void exibirPessoa(String frase) {
+        System.out.println(frase + this.getNome());
+    }
+
     public Aluno(String nome, String endereco, String cpf, String telefone) {
         super(nome, endereco, telefone, cpf);
     }

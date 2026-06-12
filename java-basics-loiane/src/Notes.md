@@ -24,6 +24,8 @@ naquele elemento do array. ISSO ACONTECE APENAS COM TIPOS PRIMITIVOS!
 Porém em caso de estarmos manipulando, com a segunda forma, um array
 de Objetos, podemos manipular o elemento do array.
 
+---
+
 ## Construtores de Classe
 Quando declaramos uma nova classe em Java, essa nova classe, por herdar da
 superClass Object, possui um construtor padrão com o nome da classe.
@@ -40,6 +42,7 @@ Caso nós criemos um novo construtor personalizado com as nossas necessidades,
 >   
 > public Carro() {}
 
+---
 ## Modificadores de Acesso
 
 | Modificador | Própria Classe | Mesmo Pacote | Subclasse (Outro Pacote) | Qualquer Lugar (Outro Pacote) |
@@ -58,6 +61,8 @@ Caso nós criemos um novo construtor personalizado com as nossas necessidades,
 - `default` (*package-private*): acessível apenas dentro do mesmo pacote.
 - `private`: acessível apenas dentro da própria classe.
 
+---
+
 ## Conceito de encapsulamento
 É a prática de esconder os detalhes internos de um componente e expor apenas
 o que é necessário para utiliza-lo. Dessa forma, a maneira como esses detalhes
@@ -68,12 +73,16 @@ manipulados!
 
 Encapsulamento ==> Cápsula.
 
+---
+
 ## Sobrecarga de métodos/construtores (OVERLOAD)
 É um recurso da Programação Orientada a Objetos que permite criar múltiplos
 métodos com o mesmo nome, mas com parâmetros diferentes dentro da mesma classe.
 
 - Os métodos com overload precisam ter o mesmo nome.
 - Os métodos com overload precisam ter Parâmetros diferentes.
+
+---
 
 ## Modificador Static (métodos e atributos)
 O modificador Static indica que um método ou atributo pertence à propria
@@ -101,13 +110,19 @@ serem executados.
 chamar métodos não static da mesma classe. Pois ele não possui a referencia
 ao _this_.
 
+---
+
 ## Relacionamento entre classes
 Definem como diferentes classes e seus objetos interagem e colaboram entre si
 para formar um sistema.
 
+---
+
 ## **QUANDO FAZER UMA SUPERCLASSE PARA ABSTRAIR INFORMAÇÕES EM COMUM?**
 Provavelmente existem algumas regras básicas pra que isso seja feito.
 Acredito ser algo importante. Preciso estudar isso melhor!
+
+---
 
 ## Palavra reservada _super_.
 É a palavra usada para referenciar a classe mãe imediata. Ela serve
@@ -115,11 +130,15 @@ essencialmente para reaproveitar código, permitindo que a classe
 invoque construtores, métodos sobrescritos ou acessa atributos da
 superclasse que foram ocultados.
 
+---
+
 ## Modificadores de acesso em Herança
 - _Default:_ É visível para todas as subclasses que estão no mesmo pacote.
 - _Public:_ É visível para todos. Independente de onde estejam.
 - _Private:_ É visível apenas dentro do escopo da própria classe.
 - _Protected:_ É visível para todas as subclasses. Independente de onde estejam.
+
+---
 
 ## Conceito de _**Polimorfismo**_.
 Dentro da POO, é o conceito responsável por indicar que algo pode ter
@@ -166,6 +185,8 @@ precisa ser a mesma da superclasse!
 Caso seja diferente, por ex: tenha parâmetros diferentes, temos apenas um
 _overload_.
 
+---
+
 ## Java Annotations.
 É uma forma de adicionar _metadados_ no código. Ou seja, informações adicionais
 para o compilador, a JVM ou Frameworks, sem alterar a lógica do código em si.
@@ -182,4 +203,63 @@ Então, as Annotations são como Post-its no código. O código funciona sem ele
 mas eles carregam instruções extras para quem for processar aquele trecho.
 
 Em Spring elas são muito usadas para configuração e injeção de dependências.
+
+---
+
+## Classe Asbtrata _**"abstract"**_.
+Uma classe abstrata é uma classe que não pode ser instanciada diretamente -
+ela existe para ser herdada. Serve como um modelo base para outras classes.
+
+#### Regras fundamentais:
+- Não pode ser instanciada diretamente.
+- Quem herda (extends) precisa implementar os métodos abstratos.
+
+### Método abstrato VS. Método concreto:
+- Abstrato: Não possui implementação. Portanto, o filho é obrigado
+a implementá-lo.
+- Concreto: Possui implementação. O filho pode fazer o _@Override_ do método.
+
+#### Declaração métodos abstratos:
+```
+public abstract class Animal { // Para ser abstrata precisa do 'abstract'
+    private String nome;
+    
+    public abstract void falar(); // Só precisa do protótipo
+    
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+    
+    public String getNome() {
+        return (this.nome);
+    }
+}   
+```
+
+### Qual o propósito?
+_Ele força um **contrato** nas subclasses (filhos). Isto é, garante que todos
+os filhos terão aquele comportamento, mas deixa cada um implementar do seu
+jeito.  
+|  
+|→ POLIMORFISMO na prática!
+
+---
+
+## Quando liberar os recursos VS. Quando deixar para o GarbageCollector?
+Como eu venho do C, não existe a opção de deixar para o GC. Todos os recursos
+que eu uso, eu preciso lidar com a liberação do mesmo.
+
+Mas mudando de stack, preciso entender as diferenças entre
+as linguagens. No caso, de C para Java.
+
+
+### Resumo mental
+
+- **Memória** → o GC faz o `free` por você. Esqueça.
+- **Recursos do SO** (arquivos, sockets, conexões) 
+→ continua sua responsabilidade, como em C.
+- Use **try-with-resources** para garantir o `close` sem 
+precisar lembrar dele em todos os caminhos de saída.
+
+---
 

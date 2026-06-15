@@ -263,3 +263,32 @@ precisar lembrar dele em todos os caminhos de saída.
 
 ---
 
+## Palavra-chave Final.
+É uma palavra-chave que, de forma breve, significa que
+_**"Isso não pode mudar"**_. Possui 3 aplicações:
+- **Final em variáveis (CONSTANTES):** a variável não pode ser
+reatribuída após inicializada.
+> public final double VALOR_PI = 3.1415;  
+> A convenção é sempre tudo maiúscula separada com _
+- **Final em métodos:** ele não pode ser sobrescrito (override).
+Isto é, um método final não pode ser sobrescrito por uma classe
+filha.
+- **Final em classes:** uma classe final não pode ser herdada. 
+É o oposto de uma classe abstrata. (Classe String, por ex.)
+
+#### Ponto importante!
+Quando a variável `final` é um **objeto**, o que não pode mudar é
+a referência, não o conteúdo do objeto.
+
+```
+final List<String> lista = new ArrayList<>();
+
+lista.add("João");   // OK! o objeto interno pode mudar
+lista.add("Maria");  // OK!
+
+lista = new ArrayList<>(); // ERRO! não pode reatribuir a referência
+```
+
+---
+
+

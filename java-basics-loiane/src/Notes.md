@@ -291,4 +291,58 @@ lista = new ArrayList<>(); // ERRO! não pode reatribuir a referência
 
 ---
 
+## Classes Abstratas e Interfaces
+#### Classes Abstratas:
+    Elas são classes que não podem ser instanciadas diretamente - só
+    através de uma subclasse que as estenda `extends`.
+    
+    Elas servem como modelo base e podem conter tanto métodos abstratos
+    (apenas o protótipo, que as filhas são obrigadas a implementar)
+    quanto métodos concretos já implementados.
+    
+    Além disso, podem ter estado (atributos de instância) e 
+    construtores, que rodam via super() durante a criação do objeto
+    filho.
+    
+    Cada classe só pode estender uma classe abstrata, e a 
+    relação que elas modelam é de "é um" (um Aluno é uma Pessoa).
 
+#### Interfaces:
+    Definem um contrato de capacidade (comportamento). Isto é, o que
+    uma classe sabe fazer.
+    
+    Também não podem ser instanciadas diretamente, e seus métodos são
+    abstratos por padrão. "Desde o java 8, as interfaces podem trazer 
+    métodos implementados através do `default` e `static`".
+    
+    Diferente das classes abstratas, interfaces não guardam estado
+    (apenas constantes public static final) e não têm construtor. 
+    Isto é, não possuem atributos de instâncias.
+    
+    A grande vantagem é que uma classe pode implementar N interfaces
+    (implements), resolvendo a limitação da herança simples. 
+    
+    A relação que modelam é de "consegue fazer" 
+    (um Cachorro consegue Nadar).
+
+### Definir constantes usando interface
+Não é considerado uma boa prática pois o propósito de uma interface
+é definir comportamentos. Dessa forma, se declararmos uma interface
+para definirmos constantes, esse propósito se esvai.
+
+O jeito mais correto de declarar constantes é usando uma 
+`public final class` com seu construtor `private`. Dessa forma
+deixamos explícito que ela não pode ser instanciada.
+
+```
+public final class Constantes {
+    private Constantes() {} // impede instanciação
+
+    public static final double PI = 3.1415;
+    public static final int MAX_ALUNOS = 50;
+}
+
+// Acesso explícito
+
+double area = Constantes.PI * r * r; // acesso explícito e claro
+```

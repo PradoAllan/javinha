@@ -346,3 +346,37 @@ public final class Constantes {
 
 double area = Constantes.PI * r * r; // acesso explícito e claro
 ```
+
+---
+
+## Casting (Upcasting e Downcasting)
+    A classe String herda da superclasse Object do Java. 
+    Conseguimos fazer o casting de uma String para Object sem 
+    problema (upcasting), de forma automática, pois toda String 
+    é um Object. 
+    
+    Já o caminho inverso, de Object para String (downcasting), 
+    exige um cast explícito e só funciona se o objeto, na verdade, 
+    já for uma String por baixo — porque o tipo real do objeto 
+    nunca muda, o casting apenas altera a lente pela qual a 
+    referência o enxerga. 
+    
+    Se o objeto não for realmente uma String, o código compila, 
+    mas lança uma ClassCastException em tempo de execução.
+
+| Tipo | Direção | Cast explícito? | Quando falha |
+|---|---|---|---|
+| **Upcast** | filho → pai | Não (automático) | Nunca |
+| **Downcast** | pai → filho | Sim, obrigatório | Em runtime, se o objeto real não for do tipo alvo |
+
+> O tipo real do objeto nunca muda — o casting só altera a lente pela qual a referência o enxerga.
+> O downcast só funciona se o objeto tiver sido criado como o tipo alvo; caso contrário, lança `ClassCastException`.
+
+### Instanceof()
+Para garantir que estamos trabalhando/manipulando o Objeto correto
+podemos fazer o uso do método instanceof(), que indica qual é o
+tipo exato do objeto.
+
+---
+
+

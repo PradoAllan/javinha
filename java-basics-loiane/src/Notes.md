@@ -379,4 +379,23 @@ tipo exato do objeto.
 
 ---
 
+## Herança e Interfaces
+#### Pergunta:
+_Existe herança múltipla em Java. Isto é, uma classe pode herdear
+`extends` mais de uma classe?_
+
+> A resposta simples é: não. Em Java uma classe não pode extender
+> mais de uma classe ao mesmo tempo.
+
+> A resposta completa é: não. Em Java uma classe não pode extender
+> mais de uma classe ao mesmo tempo. Porém, uma classe pode 
+> implementar `implements` mais de uma interface ao mesmo tempo.
+
+> Uma interface `extends` outra interface. E uma interface pode
+> herdar quantas interfaces for necessário.
+
+![Interface VS. Abstract Class](./javinha/InterfaceVSabstractClass.png)
+
+---
+
 

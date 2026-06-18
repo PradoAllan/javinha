@@ -394,7 +394,7 @@ _Existe herança múltipla em Java. Isto é, uma classe pode herdear
 > Uma interface `extends` outra interface. E uma interface pode
 > herdar quantas interfaces for necessário.
 
-![Interface VS. Abstract Class](./javinha/InterfaceVSabstractClass.png)
+![Interface VS. Abstract Class](/InterfaceVSabstractClass.png)
 
 ---
 

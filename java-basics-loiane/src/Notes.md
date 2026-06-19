@@ -398,4 +398,64 @@ _Existe herança múltipla em Java. Isto é, uma classe pode herdear
 
 ---
 
+## Exceptions em JAVA
+É a forma de sinalizar que algo excepcional/anormal aconteceu 
+durante a execução. Em vez de retornar um código de erro como no C,
+o Java interrompe o fluxo e "lança" (`throw`) um objeto que descreve
+o problema.
+
+Esse objeto sobe na pilha de chamada até alguém tratá-lo.
+
+```
+Throwable
+├── Error                → problemas graves da JVM (não tratamos)  
+└── Exception            → situações que o programa pode tratar
+    ├── RuntimeException → erros de lógica/programação (unchecked)
+    └── (demais)         → erros previsíveis (checked)
+```
+
+#### Tratamentos de exceção em Java
+
+- Não tratar erros fazem a execução do programa terminar.
+- **Tratar erros:** permitem que o programa execute uma determinada
+lógica caso o erro ocorra.
+- **Tratar erros:** permitem que o programa continue a execução.
+
+### Syntaxe base
+```
+int[] array = new int[4];
+try {
+    System.out.println("Antes da exceção...");
+
+    array[4] = 1; // Código que, ao executado, pode throw alguma exception
+
+    System.out.println("Não será executado...");
+} catch (Exception e) {
+    System.out.println("Não pode acessar este índice..."); // só executa se o escopo do try throw alguma exception
+} finally {
+    for (int i = 1; i < array.length; i++) { // Código que SEMPRE executa. Independente do que aconteca
+        array[i] = 42;
+    }
+}
+```
+
+#### Tratamento de várias exceptions em Java
+```
+try {
+    // Bloco que é monitorado para erros
+} catch {
+    // Tratamento do erro 1
+} catch {
+    // Tratamento do erro 2
+} catch {
+    // Tratamento do erro 3
+} ... {
+    // ...
+} finally {
+    // Código que roda sempre, independente das exceptions
+}
+```
+
+---
+
 

@@ -453,8 +453,21 @@ try {
     // ...
 } finally {
     // Código que roda sempre, independente das exceptions
+    // Só não roda caso o programa encerre dentro de algum catch
+    // ex: System.exit(status);
 }
 ```
+
+#### Diretivas do Try, Catch e Finally.
+
+- TRY: é onde o código que queremos executar vai estar.
+- CATCH: é onde definimos quais serão as exceptions tratadas.
+Ou seja, é responsável por capturar e lidar com os erros encontrados
+- FINALLY: é o código que sempre vai rodar, independente do que
+aconteça. Muito usado em casos onde lidamos com arquivos. Fechamos
+esse recurso dentro do finally.
+
+![Tipos de Exceptions](/Exceptions.png)
 
 ---
 

@@ -471,4 +471,40 @@ esse recurso dentro do finally.
 
 ---
 
+## Constantes VS. ENUM
+Em termos básicos, um `enum` representa um grupo de constantes
+nomeadas e fixas - coisas que sabemos de antemão que não vão
+mudar: dias da semana, naipes de uma carta, status de um pedido.
 
+Fazer esses objetos que não mudam com constantes `public static final`
+gera problemas de type-safety. Algo que não ocorre com o `enum`.
+
+O `enum` em Java é praticamente uma Classe. Um ENUM pode ter atributos
+construtores e métodos. E cada constante é um objeto.
+
+```
+enum Planeta {
+    TERRA(5.976e24, 6.37814e6),   // cada constante chama o construtor
+    MARTE(6.421e23, 3.3972e6);
+
+    private final double massa;
+    private final double raio;
+
+    // construtor (sempre privado — você não instancia enum com 'new')
+    Planeta(double massa, double raio) {
+        this.massa = massa;
+        this.raio = raio;
+    }
+
+    public double gravidade() {
+        return 6.67300E-11 * massa / (raio * raio);
+    }
+}
+```
+
+#### Quando usar?
+Sempre que tivermos um conjunto fixo e conhecido de opções:
+status `(ATIVO, INATIVO, PENDENTE)`, tipos, categorias, níveis...
+
+Basicamente, se os valores são limitados e não mudam em RUNTIME,
+`enum` é quase sempre melhor que `String` ou `int` soltos.

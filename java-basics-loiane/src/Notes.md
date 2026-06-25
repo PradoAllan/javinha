@@ -508,3 +508,16 @@ status `(ATIVO, INATIVO, PENDENTE)`, tipos, categorias, níveis...
 
 Basicamente, se os valores são limitados e não mudam em RUNTIME,
 `enum` é quase sempre melhor que `String` ou `int` soltos.
+
+![Características do ENUM.](/Enum.png)
+
+### Métodos Values() e ValueOf() do ENUM.
+
+- Values(): Retorna um array com todos as constantes ENUM 
+declaradas em um Enum na ordem que foram declaradas. Cada 
+chamada de `.values()` cria um novo array na memória.
+- ValueOf(): Retorna o Enum que tenha o nome exato como passado
+por parâmetro. Caso o nome não bata com os valores, lança uma
+exception. Importante usar o try/catch ao usar esse método.
+ELE NÃO RETORNA NULL...
+

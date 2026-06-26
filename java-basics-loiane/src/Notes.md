@@ -521,3 +521,69 @@ por parâmetro. Caso o nome não bata com os valores, lança uma
 exception. Importante usar o try/catch ao usar esse método.
 ELE NÃO RETORNA NULL...
 
+---
+
+## Wrapper Classes
+As classes Wrappers são a ponte entre o mundo dos tipos primitivos
+e o mundo dos Objetos em Java. Então, temos a representação em objeto
+de todos os tipos primitivos a partir das classes Wrappers.
+
+- int -> Integer
+- double -> Double
+- boolean -> Boolean
+- char -> Character
+- ...
+
+Elas são importantes principalmente quando usamos as Java Collections.
+Pois essas classes das Collections, que são as DSA em Java, não usam
+tipos primitivos e sim Classes. Dessa forma, precisamos usar as Wrappers.
+
+### Autoboxing e Unboxing
+É o processo de equivalência entre o tipo primitivo e a classe Wrapper.
+
+```
+Integer age = 42;
+int myAge = age;
+
+// Funciona graças ao Autoboxing/Unboxing
+
+Integer obj = 10;   // autoboxing: int → Integer (automático)
+int valor = obj;    // unboxing:   Integer → int (automático)
+```
+
+### Objetos podem ser NULL
+Uma variável de tipo primitivo NUNCA pode ser null. Já um Objeto
+sim.
+
+```
+Integer obj = null;
+int valor = obj;   // NullPointerException! (tenta fazer unboxing de null)
+```
+
+Isso gera uma "armadilha" do Unboxing.
+
+### Comparação com `==` ou `.equals()`
+Pelo fato das Wrappers gerarem um Objeto, ao compararmos dois Objetos
+usando o `==`, estamos comparando suas referências, não seus valores.
+
+Então, precisamos comparar usando sempre o método `.equals()`
+
+```
+Integer a = 1000;
+Integer b = 1000;
+System.out.println(a == b);        // false! (objetos diferentes)
+System.out.println(a.equals(b));   // true  (compara o valor)
+```
+
+### Quando usar cada um
+- Primitivo → o padrão para variáveis locais, loops, cálculos. 
+- Mais leve e direto.
+Wrapper → quando precisa de objeto: coleções, generics, ou 
+quando o valor pode legitimamente ser null 
+(ex: um campo de banco que pode não ter valor).
+
+![Classes Wrappers](/WrapperClasses.png)
+
+---
+
+

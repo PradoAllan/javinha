@@ -586,4 +586,33 @@ quando o valor pode legitimamente ser null
 
 ---
 
+## Passagem por valor e por referência.
+Em java, diferente de C, não temos ponteiros. Mesmo assim o
+funcionamento de referência são iguais. Isto é, quando passamos
+uma variável de tipo primitivo, é por valor. Então o escopo da 
+função recebe uma cópia do valor original. A variável original
+não sofre alteração caso a variável do escopo da função seja
+alterada.
 
+Já quando trabalhamos com Classes, Enums, Arrays e etc... Nós
+passamos por referência. Dessa forma temos uma nova variável que
+possui a referência do objeto original. Então precisamos tomar
+cuidado, pois se alterarmos o objeto dentro dessa nova função,
+alteramos o objeto em si.
+
+## Classes Internas, Externas, Locais e Anônimas em Java
+
+| Tipo | Onde é declarada | Tem nome? | Caso de uso típico |
+|---|---|---|---|
+| **Externa** (top-level) | No arquivo, top-level | Sim | Classe comum do dia a dia |
+| **Nested estática** | Dentro da classe, com `static` | Sim | Agrupar classe associada, sem precisar da instância |
+| **Inner** (não-estática) | Dentro da classe, sem `static` | Sim | Colaborar de perto com o estado da externa |
+| **Local** | Dentro de um método | Sim | Auxiliar usada só naquele método |
+| **Anônima** | Inline, na criação | Não | Implementar interface/classe pontualmente |
+
+### Pontos-chave
+
+- **Nested estática x Inner:** a nested estática **não** precisa de uma instância da externa e **não** acessa seus atributos de instância (`new Externa.Nested()`). A inner **precisa** de uma instância e **acessa** os atributos da externa, inclusive privados (`externa.new Inner()`).
+- **Local:** só existe dentro do método onde foi declarada; pode acessar variáveis locais *effectively final*.
+- **Anônima:** classe sem nome, declarada e instanciada de uma vez, para implementar uma interface ou estender uma classe na hora. É o mesmo mecanismo das constantes de enum com corpo `{ }`.
+- **Lambda:** versão encurtada de uma classe anônima quando a interface tem só um método (interface funcional).

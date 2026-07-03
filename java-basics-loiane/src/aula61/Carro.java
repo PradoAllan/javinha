@@ -5,7 +5,7 @@ public class Carro {
     private String marca;
     private int potencia;
 
-    Carro(String modelo, String marca, int potencia) {
+    public Carro(String modelo, String marca, int potencia) {
         this.modelo = modelo;
         this.marca = marca;
         this.potencia = potencia;

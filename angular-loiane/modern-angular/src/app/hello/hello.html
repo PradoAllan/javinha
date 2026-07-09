@@ -1,4 +1,14 @@
 <div class="top-bar">
-    <h1>This is a Component!</h1>
-    <button class="simple-button" type="button">Click me</button>
+    <h1>Hello {{ title }}!</h1>
+    <input type="text" (input)="atualizarTitle($event)">
+    <button class="simple-button"
+        id="client"
+        type="button"
+        [disabled]="disable"
+        (click)="onClick()">Toogle</button>
+    <button class="simple-button"
+        id="client2"
+        type="button"
+        [disabled]="!disable"
+        (click)="onClick()">Toogle</button>
 </div>

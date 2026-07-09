@@ -11,4 +11,9 @@
     border-radius: 100px;
     font-size: large;
     font-weight: bold;
+    :disabled{
+        background-color: aliceblue;
+        font-weight: lighter;
+        font-size: small;
+    }
 }

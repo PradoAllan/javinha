@@ -12,3 +12,15 @@
         [disabled]="!disable"
         (click)="onClick()">Toogle</button>
 </div>
+
+<div>
+    <h1>{{ counter() }}</h1>
+    <button (click)="increaseCounter()">+</button>
+    <button (click)="decreaseCounter()">-</button>
+    <button (click)="resetCounter()">reset</button>
+</div>
+
+<div>
+    <h1>Computed signal.</h1>
+    <p>{{ double() }}</p>
+</div>

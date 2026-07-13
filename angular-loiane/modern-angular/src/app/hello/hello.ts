@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 
 @Component({
   selector: 'app-hello',
@@ -30,7 +30,15 @@ export class Hello {
   // Isto é, caso a fórmula seja =A1*B1.
   // Sempre que alguma das células que tem esse vínculo/interesse mudar
   // o valor da soma (célula com a fórmula) vai alterar automáticamente!
-  
+
+  private readonly log = effect(() => {
+    console.log("Algo mudou", this.counter());
+  })
+
+  private readonly doubleLog = effect(() => {
+    if (this.double() === 10)
+      console.log("O valor chegou em 10!");
+  })
 
   protected increaseCounter() : void {
     this.counter.update(value => value + 1);

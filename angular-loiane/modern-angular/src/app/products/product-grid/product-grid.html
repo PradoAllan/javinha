@@ -1,8 +1,32 @@
-<div class="products-grid">
-    <app-product-card></app-product-card>
-    <app-product-card></app-product-card>
-    <app-product-card></app-product-card>
-    <app-product-card></app-product-card>
-    <app-product-card></app-product-card>
-    <app-product-card></app-product-card>
+<div class="products-container">
+    <p>Products: {{ products().length }}</p>
+
+    <div class="products-grid">
+        @for (product of products(); track product.id) {
+            <app-product-card />
+        } @empty {
+            <div class="empty-state">
+                <mat-icon>inventory_2</mat-icon>
+                <h3>No products avaliable</h3>
+                <p>Check back later for new arrivals!</p>
+            </div>
+        }
+    </div>
 </div>
+
+
+<!-- OLD @ngFor directive
+<div>
+    <div *ngFor="let product of products(); trackBy: product.id">
+        ...
+    </div>
+</div> -->
+
+<!-- <div class="products-grid">
+    <app-product-card></app-product-card>
+    <app-product-card></app-product-card>
+    <app-product-card></app-product-card>
+    <app-product-card></app-product-card>
+    <app-product-card></app-product-card>
+    <app-product-card></app-product-card>
+</div> -->

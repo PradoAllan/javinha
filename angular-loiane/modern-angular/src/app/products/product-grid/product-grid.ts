@@ -15,20 +15,21 @@ export class ProductGrid {
       id: 1,
       name: "Keyboard",
       description: "Logitech mx keys keyboard",
-      price: 100
+      price: 150
     },
     {
       id: 2,
-      name: "Keyboard",
-      description: "Logitech mx keys keyboard",
-      price: 1000,
-      originalPrice: 500
+      name: "Mouse",
+      description: "Logitech mx mouse",
+      price: 180,
+      originalPrice: 200
     },
     {
       id: 3,
-      name: "Keyboard",
-      description: "Logitech mx keys keyboard",
-      price: 1,
+      name: "Wireless headphone bose qc35",
+      description: "Premium wireless headphone.",
+      price: 850,
+      originalPrice: 1000
     }
   ]);
 }

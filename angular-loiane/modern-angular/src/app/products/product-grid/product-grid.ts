@@ -1,11 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { Products } from '../products';
 import { MatIcon } from "@angular/material/icon";
+import { MatInputModule } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-product-grid',
-  imports: [ProductCard, MatIcon],
+  imports: [ProductCard, MatIcon, MatInputModule, FormsModule],
   templateUrl: './product-grid.html',
   styleUrl: './product-grid.scss',
 })
@@ -32,4 +34,16 @@ export class ProductGrid {
       originalPrice: 1000
     }
   ]);
+
+  protected readonly searchTerm = signal('');
+
+  protected filteredProducts = computed(() => {
+    const term = this.searchTerm().toLocaleLowerCase().trim();
+
+    if (!term) return this.products();
+    return (this.products().filter((products) =>
+      products.name.toLocaleLowerCase().includes(term) ||
+      products.description.toLocaleLowerCase().includes(term)
+    ));
+  });
 }

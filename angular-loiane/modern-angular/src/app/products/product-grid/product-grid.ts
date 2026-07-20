@@ -46,4 +46,9 @@ export class ProductGrid {
       products.description.toLocaleLowerCase().includes(term)
     ));
   });
+
+  protected onAddToCart(product: Products) {
+    console.log("product got clicked.", product.name);
+  }
+
 }

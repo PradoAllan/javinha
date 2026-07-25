@@ -1,0 +1,7 @@
+<mat-card appearance="outlined">
+    <mat-card-content>
+        <mat-checkbox [checked]="isChecked()" (change)="changeCheckState()">
+            <span [style.text-decoration]="isChecked() ? 'line-through' : 'none'">{{ title() }}</span>
+        </mat-checkbox>
+    </mat-card-content>
+</mat-card>

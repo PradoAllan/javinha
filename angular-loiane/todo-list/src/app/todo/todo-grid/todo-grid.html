@@ -1,0 +1,14 @@
+<div class="container-todo-list">
+    <div class="container-todo-list-header">
+        <h2>To Do List</h2>
+        <button matButton="elevated" (click)="openDialog()">New To Do</button>
+    </div>
+    
+    <section class="todo-list">
+        @for(toDoItem of toDoList(); track toDoItem.id) {
+            <app-todo-item class="todo-item" [(isChecked)]="toDoItem.isDone" [title]="toDoItem.title"></app-todo-item>
+        } @empty {
+            <p>Não há nenhum item na To Do list.</p>
+        }
+    </section>
+</div>

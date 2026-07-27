@@ -1,7 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject, computed } from '@angular/core';
 import { Todo } from '../todo';
 import { TodoItem } from '../todo-item/todo-item';
 import { MatButtonModule } from '@angular/material/button';
+import { TodoNewDialog } from '../todo-new-dialog/todo-new-dialog';
+import { MatDialog } from '@angular/material/dialog'
 
 @Component({
   selector: 'app-todo-grid',
@@ -38,5 +40,30 @@ export class TodoGrid {
     }
   ]);
 
+  readonly title = signal('')
+  readonly dialog = inject(MatDialog);
+
+  openDialog(): void {
+    const dialogRef = this.dialog.open(TodoNewDialog);
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      console.log(this.toDoList())
+      if (result !== undefined) {
+        this.title.set(result);
+      }
+      if (result) {
+        let id = this.toDoList().length + 1;
+        this.toDoList.update(lista => [
+          ...lista,
+          {
+            id: id,
+            title: result,
+            isDone: false 
+          }
+        ])
+      }
+    });
+  }
   
 }

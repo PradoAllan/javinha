@@ -1,7 +1,19 @@
 <mat-card appearance="outlined">
-    <mat-card-content>
-        <mat-checkbox [checked]="isChecked()" (change)="changeCheckState()">
-            <span [style.text-decoration]="isChecked() ? 'line-through' : 'none'">{{ title() }}</span>
-        </mat-checkbox>
-    </mat-card-content>
+    <div class="to-do-content">
+        <section>
+            <mat-card-content>
+                <mat-checkbox [checked]="isChecked()" (change)="changeCheckState()">
+                    <span [style.text-decoration]="isChecked() ? 'line-through' : 'none'">{{ title() }}</span>
+                </mat-checkbox>
+            </mat-card-content>
+        </section>
+    
+        <section>
+            <mat-card-actions>
+                <button matMiniFab aria-label="Remove To Do task" (click)="onRemoveToDoItem()">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </mat-card-actions>
+        </section>
+    </div>
 </mat-card>

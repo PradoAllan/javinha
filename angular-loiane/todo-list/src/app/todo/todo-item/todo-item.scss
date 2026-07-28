@@ -7,3 +7,12 @@
 mat-card {
     width: 100%;
 }
+
+mat-card-actions {
+    padding: 16px;
+}
+
+.to-do-content {
+    display: flex;
+    justify-content: space-between;
+}

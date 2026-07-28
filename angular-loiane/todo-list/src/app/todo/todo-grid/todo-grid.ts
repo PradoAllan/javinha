@@ -66,9 +66,9 @@ export class TodoGrid {
     });
   }
 
-  protected onRemoveToDoItem(title: string){
-    console.log(title)
-    this.toDoList.update(todo => todo.filter(element => element.title !== title));
+  protected onRemoveToDoItem(id: number){
+    console.log(id)
+    this.toDoList.update(todo => todo.filter(element => element.id !== id));
   }
   
 }

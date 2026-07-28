@@ -13,15 +13,16 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class TodoItem {
   readonly title = input.required<string>();
+  readonly id = input.required<number>();
   readonly isChecked = model.required<boolean>();
-  readonly removeToDoItem = output<string>()
+  readonly removeToDoItem = output<number>()
 
   protected changeCheckState() {
     this.isChecked.set(!this.isChecked())
   }
 
   protected onRemoveToDoItem() {
-    console.log(this.title());
-    this.removeToDoItem.emit(this.title());
+    console.log(this.id());
+    this.removeToDoItem.emit(this.id());
   }
 }

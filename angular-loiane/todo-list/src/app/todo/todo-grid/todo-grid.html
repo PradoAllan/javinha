@@ -6,7 +6,7 @@
     
     <section class="todo-list">
         @for(toDoItem of toDoList(); track toDoItem.id) {
-            <app-todo-item class="todo-item" [(isChecked)]="toDoItem.isDone" [title]="toDoItem.title"></app-todo-item>
+            <app-todo-item class="todo-item" [(isChecked)]="toDoItem.isDone" [title]="toDoItem.title" (removeToDoItem)="onRemoveToDoItem($event)"></app-todo-item>
         } @empty {
             <p>Não há nenhum item na To Do list.</p>
         }

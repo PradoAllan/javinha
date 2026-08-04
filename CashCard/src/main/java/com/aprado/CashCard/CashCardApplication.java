@@ -1,4 +1,4 @@
-package com.aprado.CashCard;
+package com.aprado.cashcard;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

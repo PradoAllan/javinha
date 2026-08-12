@@ -1,6 +1,7 @@
 package com.aprado.cashcard.controller;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.aprado.cashcard.CashCard;
-
+import com.aprado.cashcard.CashCardApplication;
 import com.aprado.cashcard.repository.CashCardRepository;
 
 @RestController
@@ -32,6 +33,13 @@ public class CashCardController {
             return ResponseEntity.ok(cashCardOptional.get());
         }
         return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping
+    private ResponseEntity<Iterable<CashCard>> findAll() {
+        Iterable<CashCard> cashCardList = cashCardRepository.findAll();
+
+        return ResponseEntity.ok(cashCardList);
     }
 
 

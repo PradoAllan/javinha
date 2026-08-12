@@ -1,6 +1,7 @@
 package com.aprado.cashcard.controller;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,41 +12,60 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.aprado.cashcard.CashCard;
 
+import com.aprado.cashcard.repository.CashCardRepository;
+
 @RestController
 @RequestMapping("/cashcards")
 public class CashCardController {
 
+    private final CashCardRepository cashCardRepository;
+
+    private CashCardController(CashCardRepository cashCardRepository) {
+        this.cashCardRepository = cashCardRepository;
+    }
+
     @GetMapping("/{requestedId}")
     private ResponseEntity<CashCard> findById(@PathVariable Long requestedId) {
-        ArrayList<CashCard> cashCardList = new ArrayList<CashCard>();
-        cashCardList.add(new CashCard(99L, 123.45));
-        cashCardList.add(new CashCard(100L, 1.2));
-        cashCardList.add(new CashCard(101L, 2.0));
-        cashCardList.add(new CashCard(102L, 42.42));
-        cashCardList.add(new CashCard(103L, 10.42));
-        cashCardList.add(new CashCard(104L, 12.45));
-        cashCardList.add(new CashCard(105L, 145.00));
-        cashCardList.add(new CashCard(106L, 1.23));
+        Optional<CashCard> cashCardOptional = cashCardRepository.findById(requestedId);
 
-        for (CashCard cashCard : cashCardList) {
-            if (cashCard.id().equals(requestedId))
-                return ResponseEntity.ok(cashCard);
+        if (cashCardOptional.isPresent()) {
+            return ResponseEntity.ok(cashCardOptional.get());
         }
         return ResponseEntity.notFound().build();
     }
 
-    @GetMapping
-    private ResponseEntity<ArrayList<CashCard>> getAll() {
-        ArrayList<CashCard> cashCardList = new ArrayList<CashCard>();
-        cashCardList.add(new CashCard(99L, 123.45));
-        cashCardList.add(new CashCard(100L, 1.2));
-        cashCardList.add(new CashCard(101L, 2.0));
-        cashCardList.add(new CashCard(102L, 42.42));
-        cashCardList.add(new CashCard(103L, 10.42));
-        cashCardList.add(new CashCard(104L, 12.45));
-        cashCardList.add(new CashCard(105L, 145.00));
-        cashCardList.add(new CashCard(106L, 1.23));
 
-        return ResponseEntity.ok(cashCardList);
-    }
+    // @GetMapping("/{requestedId}")
+    // private ResponseEntity<CashCard> findById(@PathVariable Long requestedId) {
+    //     ArrayList<CashCard> cashCardList = new ArrayList<CashCard>();
+    //     cashCardList.add(new CashCard(99L, 123.45));
+    //     cashCardList.add(new CashCard(100L, 1.2));
+    //     cashCardList.add(new CashCard(101L, 2.0));
+    //     cashCardList.add(new CashCard(102L, 42.42));
+    //     cashCardList.add(new CashCard(103L, 10.42));
+    //     cashCardList.add(new CashCard(104L, 12.45));
+    //     cashCardList.add(new CashCard(105L, 145.00));
+    //     cashCardList.add(new CashCard(106L, 1.23));
+
+    //     for (CashCard cashCard : cashCardList) {
+    //         if (cashCard.id().equals(requestedId))
+    //             return ResponseEntity.ok(cashCard);
+    //     }
+    //     return ResponseEntity.notFound().build();
+    // }
+
+    // @GetMapping
+    // private ResponseEntity<ArrayList<CashCard>> getAll() {
+    //     ArrayList<CashCard> cashCardList = new ArrayList<CashCard>();
+    //     cashCardList.add(new CashCard(99L, 123.45));
+    //     cashCardList.add(new CashCard(100L, 1.2));
+    //     cashCardList.add(new CashCard(101L, 2.0));
+    //     cashCardList.add(new CashCard(102L, 42.42));
+    //     cashCardList.add(new CashCard(103L, 10.42));
+    //     cashCardList.add(new CashCard(104L, 12.45));
+    //     cashCardList.add(new CashCard(105L, 145.00));
+    //     cashCardList.add(new CashCard(106L, 1.23));
+
+    //     return ResponseEntity.ok(cashCardList);
+    // }
 }

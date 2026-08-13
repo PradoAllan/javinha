@@ -1,15 +1,20 @@
 package com.aprado.cashcard.controller;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 // import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import com.aprado.cashcard.CashCard;
 import com.aprado.cashcard.CashCardApplication;
@@ -41,6 +46,26 @@ public class CashCardController {
 
         return ResponseEntity.ok(cashCardList);
     }
+
+
+    @PostMapping
+    private ResponseEntity<Void> createCashCard(@RequestBody CashCard newCashCardRequest, UriComponentsBuilder ucb) {
+        CashCard savedCashCard = cashCardRepository.save(newCashCardRequest);
+
+        URI locationOfNewCashCard = ucb.path("cashcards/{id}").buildAndExpand(savedCashCard.id()).toUri();
+
+        return ResponseEntity.created(locationOfNewCashCard).build();
+    }
+    
+    // @PostMapping
+    // private void createCashCard(@RequestBody CashCard cashCard) {
+    //     System.out.println(cashCard.id());
+    //     System.out.println(cashCard.amount());
+
+    //     CashCard createdCashCard = cashCardRepository.save(cashCard);
+
+    //     System.out.println(createdCashCard);
+    // }
 
 
     // @GetMapping("/{requestedId}")

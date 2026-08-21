@@ -15,6 +15,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 // import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import com.aprado.cashcard.CashCard;
 import com.aprado.cashcard.CashCardApplication;
@@ -41,10 +45,14 @@ public class CashCardController {
     }
 
     @GetMapping
-    private ResponseEntity<Iterable<CashCard>> findAll() {
-        Iterable<CashCard> cashCardList = cashCardRepository.findAll();
-
-        return ResponseEntity.ok(cashCardList);
+    private ResponseEntity<List<CashCard>> findAll(Pageable pageable) {
+        Page<CashCard> page = cashCardRepository.findAll(
+            PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                pageable.getSortOr(Sort.by(Sort.Direction.DESC, "amount")))
+            );
+        return ResponseEntity.ok(page.getContent());
     }
 
 
@@ -56,7 +64,7 @@ public class CashCardController {
 
         return ResponseEntity.created(locationOfNewCashCard).build();
     }
-    
+
     // @PostMapping
     // private void createCashCard(@RequestBody CashCard cashCard) {
     //     System.out.println(cashCard.id());

@@ -2,30 +2,29 @@ package com.gmapg.botigas;
 
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.api.objects.Update;
-import org.springframework.beans.factory.annotation.Value;
 
 public class Botigas extends TelegramLongPollingBot {
 
-    @Value("${API_TOKEN}")
-    private String secretApiToken;
+    private final String secretApiToken;
 
-    @Override 
+    public Botigas(String secretApiToken) {
+        this.secretApiToken = secretApiToken;
+    }
+
+    @Override
     public String getBotUsername() {
         return "apradoBot";
     }
 
     @Override
     public String getBotToken() {
-        return getSecretApiToken();
+        return secretApiToken;
     }
 
     @Override
     public void onUpdateReceived(Update update) {
         System.out.println(update);
-    }
-
-    public String getSecretApiToken() {
-        return this.secretApiToken;
+        System.out.println("FROM: " + update.getMessage().getFrom().getFirstName() + " MESSAGE: " + update.getMessage().getText());
     }
 
 }

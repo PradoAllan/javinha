@@ -11,11 +11,12 @@ import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 public class BotigasApplication {
 
 	public static void main(String[] args) throws TelegramApiException {
-		Dotenv dotenv = Dotenv.load();
+		Dotenv dotenv = Dotenv.configure().systemProperties().load();
 		String apiToken = dotenv.get("API_TOKEN");
+		String allowedUsers = dotenv.get("TELEGRAM_ALLOWED_USERS");
 
 		TelegramBotsApi botsApi = new TelegramBotsApi(DefaultBotSession.class);
-		botsApi.registerBot(new Botigas(apiToken));
+		botsApi.registerBot(new Botigas(apiToken, allowedUsers));
 		SpringApplication.run(BotigasApplication.class, args);
 	}
 

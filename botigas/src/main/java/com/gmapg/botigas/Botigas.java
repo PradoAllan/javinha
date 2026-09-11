@@ -10,6 +10,7 @@ import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageRe
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageText;
 import org.telegram.telegrambots.meta.api.objects.Message;
 import org.telegram.telegrambots.meta.api.objects.Update;
+import org.telegram.telegrambots.meta.api.objects.User;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
@@ -17,12 +18,18 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 public class Botigas extends TelegramLongPollingBot {
 
     private final String secretApiToken;
+    private final String[] allowedUsers;
+
     private boolean screaming = false;
+
     private InlineKeyboardMarkup keyboardM1;
     private InlineKeyboardMarkup keyboardM2;
 
-    public Botigas(String secretApiToken) {
+    public Botigas(String secretApiToken, String allowedUsers) {
         this.secretApiToken = secretApiToken;
+        this.allowedUsers = allowedUsers.split(",");
+        for (String users: this.allowedUsers)
+            System.out.println(users);
     }
 
     public void sendText(Long who, String what) {
@@ -100,6 +107,23 @@ public class Botigas extends TelegramLongPollingBot {
         }
     }
 
+    private boolean isUserAuthenticated(Long id) {
+        for (String userId: allowedUsers) {
+            if (userId.equals(id.toString())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private User extractSender(Update update) {
+        if (update.hasCallbackQuery())
+            return update.getCallbackQuery().getFrom();
+        if (update.hasMessage())
+            return update.getMessage().getFrom();
+        return null;
+    }
+
     @Override
     public String getBotUsername() {
         return "apradoBot";
@@ -133,39 +157,48 @@ public class Botigas extends TelegramLongPollingBot {
                         .keyboardRow(List.of(back))
                         .keyboardRow(List.of(url))
                         .build();
+        
+        // Inicio da funcionalidade
+        var sender = extractSender(update);
+        if (sender == null)
+            return;
+
+        var userId = sender.getId();
+
+        if (!isUserAuthenticated(userId)) {
+            sendText(userId, sender.getFirstName() + " Id: " + userId + " Not allowed.");
+            return;
+        }
 
         // Forma como verificamos se o user clicou em algum botao do menu
         // o .getCallBackQuery() pega as informações existentes do clique do user
         // .getData() é quem informa qual botao o user clicou
         if (update.hasCallbackQuery()) {
             var query = update.getCallbackQuery();
-            var id = query.getFrom().getId();
             var msgId = query.getMessage().getMessageId();
-            buttonTap(id, query.getId(), query.getData(), msgId);
+            buttonTap(userId, query.getId(), query.getData(), msgId);
             return;
         }
 
         if (!update.hasMessage() || !update.getMessage().hasText())
             return;
 
-        var msg = update.getMessage();
-        var user = msg.getFrom();
-        var id = user.getId();
+        var message = update.getMessage();
 
-        if (msg.isCommand()) {
-            if (msg.getText().equals("/scream"))
+        if (message.isCommand()) {
+            if (message.getText().equals("/scream"))
                 screaming = true;
-            else if (msg.getText().equals("/whisper"))
+            else if (message.getText().equals("/whisper"))
                 screaming = false;
-            else if (msg.getText().equals("/menu"))
-                sendMenu(id, "<b>Menu 1</b>", keyboardM1);
+            else if (message.getText().equals("/menu"))
+                sendMenu(userId, "<b>Menu 1</b>", keyboardM1);
             return;
         }
 
         if (screaming)
-            scream(id, msg);
+            scream(userId, message);
         else
-            copyMessage(id, msg.getMessageId());
+            copyMessage(userId, message.getMessageId());
     }
 
 }

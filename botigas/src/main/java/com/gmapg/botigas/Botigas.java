@@ -39,9 +39,6 @@ public class Botigas extends TelegramLongPollingBot {
 
     private boolean screaming = false;
 
-    private InlineKeyboardMarkup keyboardM1;
-    private InlineKeyboardMarkup keyboardM2;
-
     public Botigas(
             @Value("${API_TOKEN}") String secretApiToken,
             @Value("${TELEGRAM_ALLOWED_USERS}") String allowedUsers,
@@ -123,12 +120,6 @@ public class Botigas extends TelegramLongPollingBot {
                     .orElse(contratoId);
             newTxt.setText(buildResumoDesbloqueios(numeroContrato, desbloqueios));
             newKb.setReplyMarkup(InlineKeyboardMarkup.builder().build());
-        } else if(data.equals("next")) {
-            newTxt.setText("MENU 2");
-            newKb.setReplyMarkup(keyboardM2);
-        } else if(data.equals("back")) {
-            newTxt.setText("MENU 1");
-            newKb.setReplyMarkup(keyboardM1);
         }
 
         AnswerCallbackQuery close = AnswerCallbackQuery.builder()
@@ -145,6 +136,14 @@ public class Botigas extends TelegramLongPollingBot {
             }
             throw new RuntimeException(e);
         }
+    }
+
+    private String buildHelpText() {
+        return "<b>Como consultar os desbloqueios</b>\n\n"
+                + "1. Digite /desbloqueios pra começar.\n"
+                + "2. Escolha a instituição na lista (as com contrato vigente aparecem primeiro).\n"
+                + "3. Escolha o contrato desejado (🟢 vigente, 🔴 não vigente).\n"
+                + "4. O bot mostra o total de desbloqueios daquele contrato, separados por status.";
     }
 
     private String buildResumoDesbloqueios(String numeroContrato, List<Desbloqueios> desbloqueios) {
@@ -236,25 +235,7 @@ public class Botigas extends TelegramLongPollingBot {
         // Some buttons
         // Text o que o user ve
         // callback data é o que vai ser enviado para a aplicação no próximo update. Informa o que o user clicou
-        // url é um botao com um link que sera aberto pelo user
-        var next = InlineKeyboardButton.builder()
-                    .text("Next").callbackData("next")
-                    .build();
-        var back = InlineKeyboardButton.builder()
-                    .text("Back").callbackData("back")
-                    .build();
-        var url = InlineKeyboardButton.builder()
-                    .text("Tutorial")
-                    .url("https://core.telegram.org/bots/api")
-                    .build();
-        
-        keyboardM1 = InlineKeyboardMarkup.builder()
-                        .keyboardRow(List.of(next)).build();
-        keyboardM2 = InlineKeyboardMarkup.builder()
-                        .keyboardRow(List.of(back))
-                        .keyboardRow(List.of(url))
-                        .build();
-        
+        // url é um botao com um link que sera aberto pelo user        
         // Inicio da funcionalidade
         var sender = extractSender(update);
         if (sender == null)
@@ -283,16 +264,12 @@ public class Botigas extends TelegramLongPollingBot {
         var message = update.getMessage();
 
         if (message.isCommand()) {
-            if (message.getText().equals("/scream"))
-                screaming = true;
-            else if (message.getText().equals("/whisper"))
-                screaming = false;
-            else if (message.getText().equals("/menu"))
-                sendMenu(userId, "<b>Menu 1</b>", keyboardM1);
-            else if (message.getText().equals("/desbloqueios")) {
+            if (message.getText().equals("/desbloqueios")) {
                 List<Instituicao> instituicoes = instituicaoRepository.findAll();
                 sendMenu(userId, "<b>Selecione a Instituição:</b>", buildInstituicoesKeyboard(instituicoes));
             }
+            else if (message.getText().equals("/help"))
+                sendMenu(userId, buildHelpText(), null);
             return;
         }
 

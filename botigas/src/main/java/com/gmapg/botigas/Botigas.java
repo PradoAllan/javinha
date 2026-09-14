@@ -2,6 +2,7 @@ package com.gmapg.botigas;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -20,8 +21,6 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMa
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
-import com.gmapg.botigas.model.Contratos;
-import com.gmapg.botigas.model.Desbloqueios;
 import com.gmapg.botigas.model.Contratos;
 import com.gmapg.botigas.model.Desbloqueios;
 import com.gmapg.botigas.model.Instituicao;
@@ -114,7 +113,7 @@ public class Botigas extends TelegramLongPollingBot {
         if (data.startsWith("i:")) {
             String instituicaoId = data.substring(2);
             List<Contratos> contratos = contratoRepository.findByInstituicaoParceiraId(instituicaoId);
-            newTxt.setText("<b>Contratos</b>");
+            newTxt.setText("<b>Selecione o Contrato:</b>");
             newKb.setReplyMarkup(buildContratosKeyboard(contratos));
         } else if (data.startsWith("c:")) {
             String contratoId = data.substring(2);
@@ -122,7 +121,7 @@ public class Botigas extends TelegramLongPollingBot {
             String numeroContrato = contratoRepository.findById(contratoId)
                     .map(Contratos::getNumeroInstrumento)
                     .orElse(contratoId);
-            newTxt.setText("Encontrado(s) " + desbloqueios.size() + " desbloqueio(s) para o contrato " + numeroContrato + ".");
+            newTxt.setText(buildResumoDesbloqueios(numeroContrato, desbloqueios));
             newKb.setReplyMarkup(InlineKeyboardMarkup.builder().build());
         } else if(data.equals("next")) {
             newTxt.setText("MENU 2");
@@ -146,6 +145,24 @@ public class Botigas extends TelegramLongPollingBot {
             }
             throw new RuntimeException(e);
         }
+    }
+
+    private String buildResumoDesbloqueios(String numeroContrato, List<Desbloqueios> desbloqueios) {
+        Map<String, Long> porStatus = desbloqueios.stream()
+                .collect(Collectors.groupingBy(
+                        d -> d.getStatus() != null ? d.getStatus() : "(sem status)",
+                        Collectors.counting()));
+
+        StringBuilder resumo = new StringBuilder();
+        resumo.append("<b>Contrato ").append(numeroContrato).append("</b>\n");
+        resumo.append("Total: ").append(desbloqueios.size()).append(" desbloqueio(s)\n\n");
+
+        porStatus.entrySet().stream()
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed()
+                        .thenComparing(Map.Entry.comparingByKey()))
+                .forEach(entry -> resumo.append(entry.getKey()).append(" -> ").append(entry.getValue()).append("\n"));
+
+        return resumo.toString();
     }
 
     private InlineKeyboardMarkup buildInstituicoesKeyboard(List<Instituicao> instituicoes) {
@@ -175,7 +192,9 @@ public class Botigas extends TelegramLongPollingBot {
 
         var builder = InlineKeyboardMarkup.builder();
         for (Contratos contrato : ordenados) {
-            String label = contrato.getNumeroInstrumento() != null ? contrato.getNumeroInstrumento() : contrato.getId();
+            String emoji = Boolean.TRUE.equals(contrato.getVigente()) ? "🟢 " : "🔴 ";
+            String numero = contrato.getNumeroInstrumento() != null ? contrato.getNumeroInstrumento() : contrato.getId();
+            String label = emoji + numero;
             var button = InlineKeyboardButton.builder()
                     .text(label)
                     .callbackData("c:" + contrato.getId())
@@ -270,9 +289,9 @@ public class Botigas extends TelegramLongPollingBot {
                 screaming = false;
             else if (message.getText().equals("/menu"))
                 sendMenu(userId, "<b>Menu 1</b>", keyboardM1);
-            else if (message.getText().equals("/instituicoes")) {
+            else if (message.getText().equals("/desbloqueios")) {
                 List<Instituicao> instituicoes = instituicaoRepository.findAll();
-                sendMenu(userId, "<b>Instituições</b>", buildInstituicoesKeyboard(instituicoes));
+                sendMenu(userId, "<b>Selecione a Instituição:</b>", buildInstituicoesKeyboard(instituicoes));
             }
             return;
         }

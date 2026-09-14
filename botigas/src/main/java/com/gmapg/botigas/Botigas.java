@@ -2,6 +2,8 @@ package com.gmapg.botigas;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
 import org.telegram.telegrambots.meta.api.methods.CopyMessage;
@@ -15,21 +17,40 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMa
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
+import com.gmapg.botigas.model.Contratos;
+import com.gmapg.botigas.model.Desbloqueios;
+import com.gmapg.botigas.model.Contratos;
+import com.gmapg.botigas.model.Desbloqueios;
+import com.gmapg.botigas.model.Instituicao;
+import com.gmapg.botigas.repository.ContratoRepository;
+import com.gmapg.botigas.repository.DesbloqueioRepository;
+import com.gmapg.botigas.repository.InstituicaoRepository;
+
+@Component
 public class Botigas extends TelegramLongPollingBot {
 
     private final String secretApiToken;
     private final String[] allowedUsers;
+    private final InstituicaoRepository instituicaoRepository;
+    private final ContratoRepository contratoRepository;
+    private final DesbloqueioRepository desbloqueioRepository;
 
     private boolean screaming = false;
 
     private InlineKeyboardMarkup keyboardM1;
     private InlineKeyboardMarkup keyboardM2;
 
-    public Botigas(String secretApiToken, String allowedUsers) {
+    public Botigas(
+            @Value("${API_TOKEN}") String secretApiToken,
+            @Value("${TELEGRAM_ALLOWED_USERS}") String allowedUsers,
+            InstituicaoRepository instituicaoRepository,
+            ContratoRepository contratoRepository,
+            DesbloqueioRepository desbloqueioRepository) {
         this.secretApiToken = secretApiToken;
         this.allowedUsers = allowedUsers.split(",");
-        for (String users: this.allowedUsers)
-            System.out.println(users);
+        this.instituicaoRepository = instituicaoRepository;
+        this.contratoRepository = contratoRepository;
+        this.desbloqueioRepository = desbloqueioRepository;
     }
 
     public void sendText(Long who, String what) {
@@ -81,12 +102,26 @@ public class Botigas extends TelegramLongPollingBot {
     private void buttonTap(Long id, String queryId, String data, int msgId) {
         EditMessageText newTxt = EditMessageText.builder()
                 .chatId(id.toString())
+                .parseMode("HTML")
                 .messageId(msgId).text("").build();
 
         EditMessageReplyMarkup newKb = EditMessageReplyMarkup.builder()
-                .chatId(id.toString()).messageId(msgId).build();                           
+                .chatId(id.toString()).messageId(msgId).build();
 
-        if(data.equals("next")) {
+        if (data.startsWith("i:")) {
+            String instituicaoId = data.substring(2);
+            List<Contratos> contratos = contratoRepository.findByInstituicaoParceiraId(instituicaoId);
+            newTxt.setText("<b>Contratos</b>");
+            newKb.setReplyMarkup(buildContratosKeyboard(contratos));
+        } else if (data.startsWith("c:")) {
+            String contratoId = data.substring(2);
+            List<Desbloqueios> desbloqueios = desbloqueioRepository.findByProcessoInstrutivoId(contratoId);
+            String numeroContrato = contratoRepository.findById(contratoId)
+                    .map(Contratos::getNumeroInstrumento)
+                    .orElse(contratoId);
+            newTxt.setText("Encontrado(s) " + desbloqueios.size() + " desbloqueio(s) para o contrato " + numeroContrato + ".");
+            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().build());
+        } else if(data.equals("next")) {
             newTxt.setText("MENU 2");
             newKb.setReplyMarkup(keyboardM2);
         } else if(data.equals("back")) {
@@ -103,8 +138,37 @@ public class Botigas extends TelegramLongPollingBot {
             execute(newKb);
         }
         catch (TelegramApiException e) {
+            if (e.getMessage() != null && e.getMessage().contains("message is not modified")) {
+                return;
+            }
             throw new RuntimeException(e);
         }
+    }
+
+    private InlineKeyboardMarkup buildInstituicoesKeyboard(List<Instituicao> instituicoes) {
+        var builder = InlineKeyboardMarkup.builder();
+        for (Instituicao instituicao : instituicoes) {
+            String label = instituicao.getNomePainel() != null ? instituicao.getNomePainel() : instituicao.getId();
+            var button = InlineKeyboardButton.builder()
+                    .text(label)
+                    .callbackData("i:" + instituicao.getId())
+                    .build();
+            builder.keyboardRow(List.of(button));
+        }
+        return builder.build();
+    }
+
+    private InlineKeyboardMarkup buildContratosKeyboard(List<Contratos> contratos) {
+        var builder = InlineKeyboardMarkup.builder();
+        for (Contratos contrato : contratos) {
+            String label = contrato.getNumeroInstrumento() != null ? contrato.getNumeroInstrumento() : contrato.getId();
+            var button = InlineKeyboardButton.builder()
+                    .text(label)
+                    .callbackData("c:" + contrato.getId())
+                    .build();
+            builder.keyboardRow(List.of(button));
+        }
+        return builder.build();
     }
 
     private boolean isUserAuthenticated(Long id) {
@@ -192,6 +256,10 @@ public class Botigas extends TelegramLongPollingBot {
                 screaming = false;
             else if (message.getText().equals("/menu"))
                 sendMenu(userId, "<b>Menu 1</b>", keyboardM1);
+            else if (message.getText().equals("/instituicoes")) {
+                List<Instituicao> instituicoes = instituicaoRepository.findAll();
+                sendMenu(userId, "<b>Instituições</b>", buildInstituicoesKeyboard(instituicoes));
+            }
             return;
         }
 

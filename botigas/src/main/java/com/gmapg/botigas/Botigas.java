@@ -1,6 +1,9 @@
 package com.gmapg.botigas;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -146,11 +149,18 @@ public class Botigas extends TelegramLongPollingBot {
     }
 
     private InlineKeyboardMarkup buildInstituicoesKeyboard(List<Instituicao> instituicoes) {
+        Set<String> instituicoesComContratoVigente = contratoRepository.findByVigenteTrue().stream()
+                .map(contrato -> contrato.getInstituicaoParceira().getId())
+                .collect(Collectors.toSet());
+
+        List<Instituicao> ordenadas = instituicoes.stream()
+                .sorted(Comparator.comparing(instituicao -> !instituicoesComContratoVigente.contains(instituicao.getId())))
+                .toList();
+
         var builder = InlineKeyboardMarkup.builder();
-        for (Instituicao instituicao : instituicoes) {
-            String label = instituicao.getNomePainel() != null ? instituicao.getNomePainel() : instituicao.getId();
+        for (Instituicao instituicao : ordenadas) {
             var button = InlineKeyboardButton.builder()
-                    .text(label)
+                    .text(instituicao.getId())
                     .callbackData("i:" + instituicao.getId())
                     .build();
             builder.keyboardRow(List.of(button));
@@ -159,8 +169,12 @@ public class Botigas extends TelegramLongPollingBot {
     }
 
     private InlineKeyboardMarkup buildContratosKeyboard(List<Contratos> contratos) {
+        List<Contratos> ordenados = contratos.stream()
+                .sorted(Comparator.comparing(contrato -> !Boolean.TRUE.equals(contrato.getVigente())))
+                .toList();
+
         var builder = InlineKeyboardMarkup.builder();
-        for (Contratos contrato : contratos) {
+        for (Contratos contrato : ordenados) {
             String label = contrato.getNumeroInstrumento() != null ? contrato.getNumeroInstrumento() : contrato.getId();
             var button = InlineKeyboardButton.builder()
                     .text(label)

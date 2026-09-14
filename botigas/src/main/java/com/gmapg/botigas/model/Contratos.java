@@ -87,6 +87,10 @@ public class Contratos {
         return id;
     }
 
+    public Instituicao getInstituicaoParceira() {
+        return instituicaoParceira;
+    }
+
     public Integer getCodigoProcessoRio() {
         return codigoProcessoRio;
     }

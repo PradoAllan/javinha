@@ -72,6 +72,10 @@ public class Desbloqueios {
         return idDesbloqueio;
     }
 
+    public Contratos getProcessoInstrutivo() {
+        return processoInstrutivo;
+    }
+
     public LocalDate getDataEntrada() {
         return dataEntrada;
     }

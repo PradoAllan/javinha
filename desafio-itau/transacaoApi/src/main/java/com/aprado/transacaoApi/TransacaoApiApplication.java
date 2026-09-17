@@ -1,13 +1,13 @@
-package com.aprado.desafio_itau;
+package com.aprado.transacaoApi;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class DesafioItauApplication {
+public class TransacaoApiApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DesafioItauApplication.class, args);
+		SpringApplication.run(TransacaoApiApplication.class, args);
 	}
 
 }

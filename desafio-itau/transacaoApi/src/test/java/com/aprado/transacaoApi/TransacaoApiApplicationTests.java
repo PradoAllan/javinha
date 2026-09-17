@@ -1,10 +1,10 @@
-package com.aprado.desafio_itau;
+package com.aprado.transacaoApi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class DesafioItauApplicationTests {
+class TransacaoApiApplicationTests {
 
 	@Test
 	void contextLoads() {

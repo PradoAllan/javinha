@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.http.ResponseEntity;
 
-import com.aprado.transacaoApi.dto.TransacaoDto;
+import jakarta.validation.Valid;
+
+import com.aprado.transacaoApi.dto.TransacaoDTO;
 
 @RestController()
 @RequestMapping("/transacao")
@@ -18,7 +20,7 @@ public class TransacaoController {
     // regras de negócio para validar o DTO.
 
     @PostMapping
-    private ResponseEntity<Void> createTransacao(@RequestBody TransacaoDto transacao) {
+    private ResponseEntity<Void> createTransacao(@Valid @RequestBody TransacaoDTO transacao) {
         // Validar coisas básicas do DTO dentro da camada de Controller é considerado
         // boas práticas e faz total sentido.
         // Geralmente se valida o formato dos dados.

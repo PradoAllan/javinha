@@ -2,4 +2,14 @@ package com.aprado.transacaoApi.dto;
 
 import java.time.OffsetDateTime;
 
-public record TransacaoDto(Double valor, OffsetDateTime dataHora) {}
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+
+public record TransacaoDTO(
+    @NotNull(message = "Value can not be empty")
+    @PositiveOrZero(message = "Value can not be negative")
+    Double valor,
+
+    @NotNull(message = "Data Hora can not be empty")
+    OffsetDateTime dataHora
+) {}

@@ -5,22 +5,30 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 
 import jakarta.validation.Valid;
 
 import com.aprado.transacaoApi.dto.TransacaoDTO;
+import com.aprado.transacaoApi.service.TransacaoService;
 
 @RestController()
 @RequestMapping("/transacao")
 public class TransacaoController {
 
     // Teremos um Service aqui.
+    @Autowired 
+    TransacaoService transacaoService;
     // O service vai ser responsável por receber o DTO e aplicar as
     // regras de negócio para validar o DTO.
 
     @PostMapping
-    private ResponseEntity<Void> createTransacao(@Valid @RequestBody TransacaoDTO transacao) {
+    public ResponseEntity<Void> createTransacao(@Valid @RequestBody TransacaoDTO transacao) {
         // Validar coisas básicas do DTO dentro da camada de Controller é considerado
         // boas práticas e faz total sentido.
         // Geralmente se valida o formato dos dados.
@@ -32,13 +40,23 @@ public class TransacaoController {
         System.out.println("valor(): " + transacao.valor());
         System.out.println("dataHora(): " + transacao.dataHora());
         System.out.println("objeto: " + transacao);
-        return ResponseEntity.ok().build();
+
+        transacaoService.addTransacao(transacao);
+
+        return ResponseEntity.created(null).body(null);
     }
 
     @DeleteMapping
-    private ResponseEntity<Void> deleteTransacao() {
+    public ResponseEntity<Void> deleteTransacao() {
         // ver as regras de negócio deste endpoint
-        return ResponseEntity.ok().build();
+        transacaoService.deleteAll();
+        return ResponseEntity.ok().body(null);
+    }
+
+    //EXCLUIR
+    @GetMapping
+    public List<TransacaoDTO> findAll() {
+        return (transacaoService.findAll());
     }
 
 }

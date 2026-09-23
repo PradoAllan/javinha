@@ -1,10 +1,8 @@
 package com.aprado.transacaoApi.repository;
 
 import com.aprado.transacaoApi.model.TransacaoModel;
-import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Repository;
 
@@ -25,13 +23,14 @@ public class TransacaoRepository {
         return (this.transacaoArrayList);
     }
 
-    public List<TransacaoModel> findUltimos60Segundos() {
-        OffsetDateTime limite = OffsetDateTime.now().minusSeconds(60);
+    // Esse método está carregando uma regra de negócio.
+    // public List<TransacaoModel> findAfter(Long seconds) {
+    //     OffsetDateTime limite = OffsetDateTime.now().minusSeconds(seconds);
 
-        return (this.transacaoArrayList
-            .stream()
-            .filter(transacao -> transacao.getDataHora().isAfter(limite))
-            .collect(Collectors.toList())
-        );
-    }
+    //     return (this.transacaoArrayList
+    //         .stream()
+    //         .filter(transacao -> transacao.getDataHora().isAfter(limite))
+    //         .collect(Collectors.toList())
+    //     );
+    // }
 }

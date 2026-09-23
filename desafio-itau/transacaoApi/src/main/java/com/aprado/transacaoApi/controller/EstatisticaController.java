@@ -4,7 +4,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.aprado.transacaoApi.dto.EstatisticaDTO;
@@ -17,11 +16,9 @@ public class EstatisticaController {
     @Autowired
     EstatisticaService estatisticaService;
     
+    // colocar o default value a partir do application.properties também,
     @GetMapping
-    private EstatisticaDTO findAll() {
-        // ver as regras de negócio deste endpoint
-        // pensar na melhor forma de pegar as transacoes dos ultimos X segundos
-        // implementar paginação
-        return estatisticaService.calculateEstatistica();
+    public EstatisticaDTO generateStatistics() {
+        return estatisticaService.getStatistics();
     }
 }

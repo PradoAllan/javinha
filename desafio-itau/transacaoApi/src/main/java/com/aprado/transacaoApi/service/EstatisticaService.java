@@ -18,7 +18,7 @@ public class EstatisticaService {
     @Autowired
     private TransacaoRepository transacaoRepository;
 
-    @Value("${statistics.time}")
+    @Value("${statistics.time:60}")
     private Long statisticsTime;
 
     public EstatisticaDTO getStatistics() {
@@ -41,10 +41,7 @@ public class EstatisticaService {
     private DoubleSummaryStatistics generateSummaryStatistics() {
         DoubleSummaryStatistics summaryStatistics = new DoubleSummaryStatistics();
         OffsetDateTime limit = OffsetDateTime.now().minusSeconds(this.statisticsTime);
-        List<TransacaoModel> transacaoList = transacaoRepository.findAll()
-                        .stream()
-                        .filter(transacao -> transacao.getDataHora().isAfter(limit))
-                        .toList();
+        List<TransacaoModel> transacaoList = transacaoRepository.findByDataHoraAfter(limit);
 
         for (TransacaoModel transacao: transacaoList) {
             summaryStatistics.accept(transacao.getValor());

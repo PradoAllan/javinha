@@ -1,8 +1,5 @@
 package com.aprado.transacaoApi.service;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,17 +22,6 @@ public class TransacaoService {
 
     public void deleteAll() {
         transacaoRepository.deleteAll();
-    }
-
-    // EXCLUIR
-    public List<TransacaoDTO> findAll() {
-        List<TransacaoModel> transacaoModelList = transacaoRepository.findAll();
-        List<TransacaoDTO> transacaoDTOList = new ArrayList<>();
-
-        for (TransacaoModel transacao: transacaoModelList) {
-            transacaoDTOList.add(new TransacaoDTO(transacao.getValor(), transacao.getDataHora()));
-        }
-        return (transacaoDTOList);
     }
     
     // Aqui teremos um Repository.

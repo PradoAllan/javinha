@@ -20,10 +20,6 @@ public class TransacaoRepository {
         this.transacaoArrayList.clear();
     }
 
-    public List<TransacaoModel> findAll() {
-        return (this.transacaoArrayList);
-    }
-
     public List<TransacaoModel> findByDataHoraAfter(OffsetDateTime limit) {
         return (this.transacaoArrayList
             .stream()

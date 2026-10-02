@@ -1,5 +1,7 @@
 package com.aprado.transacaoApi.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -21,8 +23,9 @@ public class EstatisticaService {
     @Value("${statistics.time:60}")
     private Long statisticsTime;
 
+    private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
+
     public EstatisticaDTO getStatistics() {
-        System.out.println("Statistics time -> " + statisticsTime);
         DoubleSummaryStatistics summaryStatistics = generateSummaryStatistics();
         boolean semTransacoes = summaryStatistics.getCount() == 0;
         

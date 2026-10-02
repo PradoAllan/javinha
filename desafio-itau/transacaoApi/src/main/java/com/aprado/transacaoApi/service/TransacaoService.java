@@ -1,5 +1,7 @@
 package com.aprado.transacaoApi.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,13 +17,17 @@ public class TransacaoService {
     @Autowired 
     private TransacaoRepository transacaoRepository;
 
+    private static final Logger log = LoggerFactory.getLogger(TransacaoService.class);
+
     public void addTransacao(TransacaoDTO dto) {
         TransacaoModel transacao = new TransacaoModel(dto.valor(), dto.dataHora());
         transacaoRepository.addTransacao(transacao);
+        log.info("Adicinado nova transacao no valor {}.", dto.valor());
     }
 
     public void deleteAll() {
         transacaoRepository.deleteAll();
+        log.info("Deletando todas as transacoes.");
     }
     
     // Aqui teremos um Repository.

@@ -34,11 +34,6 @@ public class TransacaoController {
         // -> Formatos e tipos
         // -> Limites de tamanho
         // -> Tipagem pura
-        System.out.println("toString(): " + transacao.toString());
-        System.out.println("valor(): " + transacao.valor());
-        System.out.println("dataHora(): " + transacao.dataHora());
-        System.out.println("objeto: " + transacao);
-
         transacaoService.addTransacao(transacao);
 
         return ResponseEntity.status(HttpStatus.CREATED).build();

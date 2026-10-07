@@ -27,4 +27,8 @@ public class TransacaoRepository {
             .toList()
         );
     }
+
+    public int getTransacaoCount() {
+        return (this.transacaoArrayList.size());
+    }
 }

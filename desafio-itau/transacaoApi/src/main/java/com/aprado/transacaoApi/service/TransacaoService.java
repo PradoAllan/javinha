@@ -20,16 +20,15 @@ public class TransacaoService {
     private static final Logger log = LoggerFactory.getLogger(TransacaoService.class);
 
     public void addTransacao(TransacaoDTO dto) {
-        log.info("Adicionando nova transacao no valor {}.", dto.valor());
         TransacaoModel transacao = new TransacaoModel(dto.valor(), dto.dataHora());
         transacaoRepository.addTransacao(transacao);
-        log.info("Transacao no valor {} adicionada.", dto.valor());
+        log.info("Transacao adicionada.");
     }
 
     public void deleteAll() {
-        log.info("Deletando todas as transacoes.");
+        int transacaoCount = transacaoRepository.getTransacaoCount();
         transacaoRepository.deleteAll();
-        log.info("Transacoes deletadas.");
+        log.info("{} transacoes deletadas.", transacaoCount);
     }
     
     // Aqui teremos um Repository.

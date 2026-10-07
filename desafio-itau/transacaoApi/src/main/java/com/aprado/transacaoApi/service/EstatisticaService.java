@@ -26,7 +26,6 @@ public class EstatisticaService {
     private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
 
     public EstatisticaDTO getStatistics() {
-        log.info("Gerando estatisticas.");
         DoubleSummaryStatistics summaryStatistics = generateSummaryStatistics();
         boolean semTransacoes = summaryStatistics.getCount() == 0;
 
@@ -40,7 +39,7 @@ public class EstatisticaService {
         );
         
         if (semTransacoes)
-            log.warn("Nao existem transacoes neste intervalo.");
+            log.info("Nao existem transacoes neste intervalo.");
         else
             log.info("Estatisticas geradas.");
         return estatisticaDTO;
@@ -50,7 +49,6 @@ public class EstatisticaService {
     private DoubleSummaryStatistics generateSummaryStatistics() {
         DoubleSummaryStatistics summaryStatistics = new DoubleSummaryStatistics();
         OffsetDateTime limit = OffsetDateTime.now().minusSeconds(this.statisticsTime);
-        log.info("Coltando transacoes feitas nos ultimos {} segundos.", this.statisticsTime);
         List<TransacaoModel> transacaoList = transacaoRepository.findByDataHoraAfter(limit);
 
         for (TransacaoModel transacao: transacaoList) {

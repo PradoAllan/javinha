@@ -20,9 +20,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Void> transacaoNotValid(MethodArgumentNotValidException e) {
         // aqui faz sentido informarmos o objeto que ele tentou desserializar?
         // Isto é, faz sentido printar o objeto?
-        FieldError error = e.getFieldError();
-        log.warn("Nao foi possivel processar a transacao.");
-        log.warn(error.getDefaultMessage());
+        StringBuilder sb = new StringBuilder("It was not possible to complete the transaction -> ");
+        for (FieldError error: e.getFieldErrors()) {
+            sb.append(error.getDefaultMessage());
+        }
+        log.warn(sb.toString());
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
     }
 

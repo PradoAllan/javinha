@@ -22,13 +22,13 @@ public class TransacaoService {
     public void addTransacao(TransacaoDTO dto) {
         TransacaoModel transacao = new TransacaoModel(dto.valor(), dto.dataHora());
         transacaoRepository.addTransacao(transacao);
-        log.info("Transacao adicionada.");
+        log.debug("New transaction added.");
     }
 
     public void deleteAll() {
         int transacaoCount = transacaoRepository.getTransacaoCount();
         transacaoRepository.deleteAll();
-        log.info("{} transacoes deletadas.", transacaoCount);
+        log.info("{} transactions deleted.", transacaoCount);
     }
     
     // Aqui teremos um Repository.

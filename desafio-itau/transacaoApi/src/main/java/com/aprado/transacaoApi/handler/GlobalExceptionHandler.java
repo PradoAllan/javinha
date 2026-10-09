@@ -23,7 +23,9 @@ public class GlobalExceptionHandler {
         StringBuilder sb = new StringBuilder("It was not possible to complete the transaction -> ");
         for (FieldError error: e.getFieldErrors()) {
             sb.append(error.getDefaultMessage());
+            sb.append(" ");
         }
+        sb.append(".");
         log.warn(sb.toString());
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
     }
@@ -31,8 +33,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Void> transacaoNotReadable(HttpMessageNotReadableException e) {
         // Aqui faz sentido informar alguma coisa referente a requisição do cliente?
-        log.warn("Nao foi possivel compreender a requisicao do cliente.");
-        log.warn(e.getMessage());
+        log.warn("It was not possible to comprehend the request.");
+        log.debug(e.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Void> runtimeUnexpectedError(Exception e) {
+        // temos um erro inesperado aqui...
+        log.error("Unexpected error: ", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
     }
 }

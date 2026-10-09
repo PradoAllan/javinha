@@ -26,6 +26,7 @@ public class EstatisticaService {
     private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
 
     public EstatisticaDTO getStatistics() {
+        log.debug("Generating statistics.");
         DoubleSummaryStatistics summaryStatistics = generateSummaryStatistics();
         boolean semTransacoes = summaryStatistics.getCount() == 0;
 
@@ -37,16 +38,13 @@ public class EstatisticaService {
             semTransacoes ? 0.0 : summaryStatistics.getMin(),
             semTransacoes ? 0.0 : summaryStatistics.getMax()
         );
-        
-        if (semTransacoes)
-            log.info("Nao existem transacoes neste intervalo.");
-        else
-            log.info("Estatisticas geradas.");
+        log.info("Statistics generated with {} transactions.", summaryStatistics.getCount());
         return estatisticaDTO;
     }
     
     // Preciso modificar a forma como pego as transacoes dos ultimos X segundos.
     private DoubleSummaryStatistics generateSummaryStatistics() {
+        log.debug("Collecting transaction from the last {} seconds.", this.statisticsTime);
         DoubleSummaryStatistics summaryStatistics = new DoubleSummaryStatistics();
         OffsetDateTime limit = OffsetDateTime.now().minusSeconds(this.statisticsTime);
         List<TransacaoModel> transacaoList = transacaoRepository.findByDataHoraAfter(limit);
@@ -55,6 +53,7 @@ public class EstatisticaService {
             summaryStatistics.accept(transacao.getValor());
         }
 
+        log.debug("{} transactions collected.", transacaoList.size());
         return summaryStatistics;
     }
 }

@@ -11,11 +11,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
-import org.telegram.telegrambots.meta.api.methods.CopyMessage;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageReplyMarkup;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageText;
-import org.telegram.telegrambots.meta.api.objects.Message;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.api.objects.User;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
@@ -37,8 +35,6 @@ public class Botigas extends TelegramLongPollingBot {
     private final InstituicaoRepository instituicaoRepository;
     private final ContratoRepository contratoRepository;
     private final DesbloqueioRepository desbloqueioRepository;
-
-    private boolean screaming = false;
 
     private static final int DETALHES_PAGE_SIZE = 5;
     private static final int RESUMO_CONTRATOS_PAGE_SIZE = 3;
@@ -85,29 +81,6 @@ public class Botigas extends TelegramLongPollingBot {
         catch (TelegramApiException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public void copyMessage(Long who, Integer msgId) {
-        CopyMessage cm = CopyMessage.builder()
-                .fromChatId(who.toString())
-                .chatId(who.toString())
-                .messageId(msgId)
-                .build();
-        
-        try {
-            execute(cm);   
-        }
-        catch (TelegramApiException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private void scream(Long id, Message msg) {
-        if (msg.hasText())
-            sendText(id, msg.getText().toUpperCase());
-        else
-            copyMessage(id, msg.getMessageId());
-        screaming = false;
     }
 
     private void buttonTap(Long id, String queryId, String data, int msgId) {
@@ -478,7 +451,7 @@ public class Botigas extends TelegramLongPollingBot {
         var userId = sender.getId();
 
         if (!isUserAuthenticated(userId)) {
-            sendText(userId, sender.getFirstName() + " Id: " + userId + " Not allowed.");
+            sendText(userId, "Acesso não autorizado. Solicite autorização à GMAPG.");
             return;
         }
 
@@ -512,13 +485,7 @@ public class Botigas extends TelegramLongPollingBot {
             }
             else if (message.getText().equals("/help"))
                 sendMenu(userId, buildHelpText(), null);
-            return;
         }
-
-        if (screaming)
-            scream(userId, message);
-        else
-            copyMessage(userId, message.getMessageId());
     }
 
 }

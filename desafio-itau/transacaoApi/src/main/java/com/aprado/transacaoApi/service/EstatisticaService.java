@@ -26,7 +26,6 @@ public class EstatisticaService {
     private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
 
     public EstatisticaDTO getStatistics() {
-        log.debug("Generating statistics.");
         DoubleSummaryStatistics summaryStatistics = generateSummaryStatistics();
         boolean semTransacoes = summaryStatistics.getCount() == 0;
 
@@ -38,7 +37,7 @@ public class EstatisticaService {
             semTransacoes ? 0.0 : summaryStatistics.getMin(),
             semTransacoes ? 0.0 : summaryStatistics.getMax()
         );
-        log.info("Statistics generated with {} transactions.", summaryStatistics.getCount());
+        log.debug("Statistics generated with {} transactions.", summaryStatistics.getCount());
         return estatisticaDTO;
     }
     

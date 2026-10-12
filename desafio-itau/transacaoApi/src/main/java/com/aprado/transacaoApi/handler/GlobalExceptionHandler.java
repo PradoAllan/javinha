@@ -22,6 +22,8 @@ public class GlobalExceptionHandler {
         // Isto é, faz sentido printar o objeto?
         StringBuilder sb = new StringBuilder("It was not possible to complete the transaction -> ");
         for (FieldError error: e.getFieldErrors()) {
+            sb.append(error.getField());
+            sb.append(": ");
             sb.append(error.getDefaultMessage());
             sb.append(" ");
         }
@@ -35,11 +37,12 @@ public class GlobalExceptionHandler {
         // Aqui faz sentido informar alguma coisa referente a requisição do cliente?
         log.warn("It was not possible to comprehend the request.");
         log.debug(e.getMessage());
+        log.debug(e.getMostSpecificCause().getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Void> runtimeUnexpectedError(Exception e) {
+    public ResponseEntity<Void> unexpectedExceptionError(Exception e) {
         // temos um erro inesperado aqui...
         log.error("Unexpected error: ", e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();

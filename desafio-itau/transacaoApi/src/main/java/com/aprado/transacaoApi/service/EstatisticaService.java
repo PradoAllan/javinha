@@ -34,7 +34,6 @@ public class EstatisticaService {
         log.info("The application is configured to use {} seconds to calculate the Statistics.", this.statisticsTime);
     }
 
-
     public EstatisticaDTO getStatistics() {
         DoubleSummaryStatistics summaryStatistics = generateSummaryStatistics();
         boolean semTransacoes = summaryStatistics.getCount() == 0;

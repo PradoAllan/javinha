@@ -2,13 +2,13 @@ package com.aprado.transacaoApi.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.DoubleSummaryStatistics;
 import java.util.List;
+import java.time.Clock;
 
 import com.aprado.transacaoApi.repository.TransacaoRepository;
 import com.aprado.transacaoApi.dto.EstatisticaDTO;
@@ -17,18 +17,27 @@ import com.aprado.transacaoApi.model.TransacaoModel;
 @Service
 public class EstatisticaService {
 
-    @Autowired
-    private TransacaoRepository transacaoRepository;
-
-    @Value("${statistics.time:60}")
-    private Long statisticsTime;
+    private final TransacaoRepository transacaoRepository;
+    private final long statisticsTime;
+    private final Clock dateTimeClock;
 
     private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
+
+    public EstatisticaService(TransacaoRepository transacaoRepository,
+        @Value("${statistics.time:60}") long statisticsTime,
+        Clock dateTimeClock
+    ) {
+        this.transacaoRepository = transacaoRepository;
+        this.statisticsTime = statisticsTime;
+        this.dateTimeClock = dateTimeClock;
+
+        log.info("The application is configured to use {} seconds to calculate the Statistics.", this.statisticsTime);
+    }
+
 
     public EstatisticaDTO getStatistics() {
         DoubleSummaryStatistics summaryStatistics = generateSummaryStatistics();
         boolean semTransacoes = summaryStatistics.getCount() == 0;
-
         
         EstatisticaDTO estatisticaDTO = new EstatisticaDTO(
             summaryStatistics.getCount(),
@@ -41,11 +50,10 @@ public class EstatisticaService {
         return estatisticaDTO;
     }
     
-    // Preciso modificar a forma como pego as transacoes dos ultimos X segundos.
     private DoubleSummaryStatistics generateSummaryStatistics() {
         log.debug("Collecting transaction from the last {} seconds.", this.statisticsTime);
         DoubleSummaryStatistics summaryStatistics = new DoubleSummaryStatistics();
-        OffsetDateTime limit = OffsetDateTime.now().minusSeconds(this.statisticsTime);
+        OffsetDateTime limit = OffsetDateTime.now(this.dateTimeClock).minusSeconds(this.statisticsTime);
         List<TransacaoModel> transacaoList = transacaoRepository.findByDataHoraAfter(limit);
 
         for (TransacaoModel transacao: transacaoList) {

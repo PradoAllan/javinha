@@ -24,7 +24,7 @@ public class EstatisticaService {
     private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
 
     public EstatisticaService(TransacaoRepository transacaoRepository,
-        @Value("${statistics.time:60}") long statisticsTime,
+        @Value("${statistics.time}") long statisticsTime,
         Clock dateTimeClock
     ) {
         this.transacaoRepository = transacaoRepository;

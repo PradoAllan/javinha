@@ -1,6 +1,5 @@
 package com.gmapg.botigas;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +8,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.telegram.telegrambots.bots.TelegramLongPollingBot;
+import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateConsumer;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageReplyMarkup;
@@ -18,7 +17,9 @@ import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.api.objects.User;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardRow;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
+import org.telegram.telegrambots.meta.generics.TelegramClient;
 
 import com.gmapg.botigas.model.Contratos;
 import com.gmapg.botigas.model.Desbloqueios;
@@ -28,9 +29,10 @@ import com.gmapg.botigas.repository.DesbloqueioRepository;
 import com.gmapg.botigas.repository.InstituicaoRepository;
 
 @Component
-public class Botigas extends TelegramLongPollingBot {
+public class Botigas implements LongPollingSingleThreadUpdateConsumer {
 
-    private final String secretApiToken;
+    private final TelegramClient telegramClient;
+
     private final String[] allowedUsers;
     private final InstituicaoRepository instituicaoRepository;
     private final ContratoRepository contratoRepository;
@@ -48,12 +50,12 @@ public class Botigas extends TelegramLongPollingBot {
             "PEDIDO DE AJUSTES", "Pedido de ajustes");
 
     public Botigas(
-            @Value("${API_TOKEN}") String secretApiToken,
+            TelegramClient telegramClient,
             @Value("${TELEGRAM_ALLOWED_USERS}") String allowedUsers,
             InstituicaoRepository instituicaoRepository,
             ContratoRepository contratoRepository,
             DesbloqueioRepository desbloqueioRepository) {
-        this.secretApiToken = secretApiToken;
+        this.telegramClient = telegramClient;
         this.allowedUsers = allowedUsers.split(",");
         this.instituicaoRepository = instituicaoRepository;
         this.contratoRepository = contratoRepository;
@@ -64,7 +66,7 @@ public class Botigas extends TelegramLongPollingBot {
         SendMessage sm = SendMessage.builder().chatId(who.toString()).text(what).build();
 
         try {
-            execute(sm);
+            telegramClient.execute(sm);
         } catch (TelegramApiException e) {
             throw new RuntimeException(e);
         }
@@ -76,7 +78,7 @@ public class Botigas extends TelegramLongPollingBot {
                             .replyMarkup(kb).build();
         
         try {
-            execute(sm);
+            telegramClient.execute(sm);
         }
         catch (TelegramApiException e) {
             throw new RuntimeException(e);
@@ -113,7 +115,7 @@ public class Botigas extends TelegramLongPollingBot {
                     .text("Ver mais informações")
                     .callbackData("d:" + contratoId + ":0")
                     .build();
-            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().keyboardRow(List.of(verMais)).build());
+            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().keyboardRow(new InlineKeyboardRow(verMais)).build());
         } else if (data.startsWith("oc:")) {
             String contratoId = data.substring(3);
             List<Desbloqueios> desbloqueios = desbloqueioRepository.findByProcessoInstrutivoId(contratoId);
@@ -125,7 +127,7 @@ public class Botigas extends TelegramLongPollingBot {
                     .text("Ver mais informações")
                     .callbackData("od:" + contratoId + ":0")
                     .build();
-            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().keyboardRow(List.of(verMais)).build());
+            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().keyboardRow(new InlineKeyboardRow(verMais)).build());
         } else if (data.startsWith("d:")) {
             String[] partes = data.substring(2).split(":");
             String contratoId = partes[0];
@@ -163,7 +165,7 @@ public class Botigas extends TelegramLongPollingBot {
                     .text("Ver mais informações")
                     .callbackData("rd:" + instituicaoId + ":0")
                     .build();
-            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().keyboardRow(List.of(verMais)).build());
+            newKb.setReplyMarkup(InlineKeyboardMarkup.builder().keyboardRow(new InlineKeyboardRow(verMais)).build());
         } else if (data.startsWith("rd:")) {
             String[] partes = data.substring(3).split(":");
             String instituicaoId = partes[0];
@@ -178,9 +180,9 @@ public class Botigas extends TelegramLongPollingBot {
                 .callbackQueryId(queryId).build();
 
         try {
-            execute(close);
-            execute(newTxt);
-            execute(newKb);
+            telegramClient.execute(close);
+            telegramClient.execute(newTxt);
+            telegramClient.execute(newKb);
         }
         catch (TelegramApiException e) {
             if (e.getMessage() != null && e.getMessage().contains("message is not modified")) {
@@ -350,7 +352,7 @@ public class Botigas extends TelegramLongPollingBot {
         int totalPaginas = Math.max(1, (int) Math.ceil(totalItens / (double) pageSize));
         int paginaAtual = Math.max(0, Math.min(pagina, totalPaginas - 1));
 
-        List<InlineKeyboardButton> navegacao = new ArrayList<>();
+        InlineKeyboardRow navegacao = new InlineKeyboardRow();
         if (paginaAtual > 0) {
             navegacao.add(InlineKeyboardButton.builder()
                     .text("⬅ Anterior")
@@ -386,7 +388,7 @@ public class Botigas extends TelegramLongPollingBot {
                     .text(instituicao.getId())
                     .callbackData(prefix + instituicao.getId())
                     .build();
-            builder.keyboardRow(List.of(button));
+            builder.keyboardRow(new InlineKeyboardRow(button));
         }
         return builder.build();
     }
@@ -405,7 +407,7 @@ public class Botigas extends TelegramLongPollingBot {
                     .text(label)
                     .callbackData(prefix + contrato.getId())
                     .build();
-            builder.keyboardRow(List.of(button));
+            builder.keyboardRow(new InlineKeyboardRow(button));
         }
         return builder.build();
     }
@@ -428,18 +430,8 @@ public class Botigas extends TelegramLongPollingBot {
     }
 
     @Override
-    public String getBotUsername() {
-        return "apradoBot";
-    }
-
-    @Override
-    public String getBotToken() {
-        return secretApiToken;
-    }
-
-    @Override
-    public void onUpdateReceived(Update update) {
-        // Some buttons
+    public void consume(Update update) {
+        // Some buttonsq
         // Text o que o user ve
         // callback data é o que vai ser enviado para a aplicação no próximo update. Informa o que o user clicou
         // url é um botao com um link que sera aberto pelo user        

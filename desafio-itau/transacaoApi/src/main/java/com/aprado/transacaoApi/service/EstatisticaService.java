@@ -19,17 +19,17 @@ public class EstatisticaService {
 
     private final TransacaoRepository transacaoRepository;
     private final long statisticsTime;
-    private final Clock dateTimeClock;
+    private final Clock clock;
 
     private static final Logger log = LoggerFactory.getLogger(EstatisticaService.class);
 
     public EstatisticaService(TransacaoRepository transacaoRepository,
         @Value("${statistics.time}") long statisticsTime,
-        Clock dateTimeClock
+        Clock clock
     ) {
         this.transacaoRepository = transacaoRepository;
         this.statisticsTime = statisticsTime;
-        this.dateTimeClock = dateTimeClock;
+        this.clock = clock;
 
         log.info("The application is configured to use {} seconds to calculate the Statistics.", this.statisticsTime);
     }
@@ -52,7 +52,7 @@ public class EstatisticaService {
     private DoubleSummaryStatistics generateSummaryStatistics() {
         log.debug("Collecting transaction from the last {} seconds.", this.statisticsTime);
         DoubleSummaryStatistics summaryStatistics = new DoubleSummaryStatistics();
-        OffsetDateTime limit = OffsetDateTime.now(this.dateTimeClock).minusSeconds(this.statisticsTime);
+        OffsetDateTime limit = OffsetDateTime.now(this.clock).minusSeconds(this.statisticsTime);
         List<TransacaoModel> transacaoList = transacaoRepository.findByDataHoraAfter(limit);
 
         for (TransacaoModel transacao: transacaoList) {

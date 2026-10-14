@@ -4,10 +4,8 @@ import java.time.OffsetDateTime;
 
 public class TransacaoModel {
 
-    private Double valor;
-    private OffsetDateTime dataHora;
-
-    public TransacaoModel() {}
+    private final Double valor;
+    private final OffsetDateTime dataHora;
 
     public TransacaoModel(Double valor, OffsetDateTime dataHora) {
         this.valor = valor;

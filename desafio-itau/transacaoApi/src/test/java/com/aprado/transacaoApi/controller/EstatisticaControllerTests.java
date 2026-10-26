@@ -21,11 +21,11 @@ public class EstatisticaControllerTests {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private EstatisticaService estatisticaService;
+    private EstatisticaService estatisticaServiceMock;
 
     @Test 
     public void shouldReturnCorrectStatistics() throws Exception {
-        when(estatisticaService.getStatistics()).thenReturn(new EstatisticaDTO(
+        when(estatisticaServiceMock.getStatistics()).thenReturn(new EstatisticaDTO(
             3L, 30.0, 10.0, 5.0, 15.0));
 
         mockMvc.perform(get("/estatistica"))
